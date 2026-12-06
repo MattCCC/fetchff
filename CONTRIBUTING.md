@@ -87,6 +87,20 @@ Before submitting your changes, ensure that all tests pass:
 
 If you add new features or make significant changes, please update the documentation accordingly. Ensure that all new functionality is clearly explained.
 
+Agent documentation is generated from `README.md`, the built TypeScript declaration
+bundles, `skills/fetchff/SKILL.md`, and `docs/examples/*.ts`. After editing those
+sources or bumping the package version, run `npm run docs:generate` and commit the
+result. Do not edit `llms*.txt`, `docs/llms*.txt`, or `docs/api-reference.json` by hand.
+
+Run `npm run docs:check` to detect stale generated files, `npm run test:examples`
+to exercise the examples with mocked requests, and `npm run test:package` after a
+build to inspect a real npm tarball and type-check the examples against its shipped
+declarations. Examples export functions so importing one never sends a request.
+`npm pack` rebuilds and regenerates the versioned documentation through `prepack`.
+`npm version` regenerates and stages only the five generated documentation files
+for inclusion in npm's version commit, so release tags carry matching references.
+The package file allowlist keeps contributor tooling out of consumer installations.
+
 ## Code of Conduct
 
 By participating in this project, you agree to abide by the [Code of Conduct](CODE_OF_CONDUCT.md). We expect all contributors to be respectful and considerate to others.
