@@ -132,6 +132,9 @@
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0"
   },
+  "optionalDependencies": {
+    "@rollup/rollup-linux-x64-gnu": "4.63.5"
+  },
   "description": "AI-agent-friendly HTTP client with no core runtime dependencies, typed API repositories, retries, caching, and React hooks.",
   "files": [
     "dist/index.d.ts",
