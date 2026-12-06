@@ -47,7 +47,10 @@
     "browser",
     "node",
     "nodejs",
-    "react-native"
+    "react-native",
+    "ai-agent-friendly",
+    "llms",
+    "agent-skills"
   ],
   "engines": {
     "node": ">=18"
@@ -58,12 +61,14 @@
     "build:cleanup": "rm -f dist/browser/index.d.mts dist/node/index.d.ts && mv dist/browser/index.d.ts dist/index.d.ts",
     "type-check": "tsc --noEmit",
     "test": "jest --forceExit --coverage --detectOpenHandles",
-    "lint": "eslint src/**/*.ts test/**/*.spec.ts docs/examples/*.ts",
+    "lint": "eslint src/**/*.ts test/**/*.spec.ts docs/examples/*.ts scripts/*.mjs",
     "release": "npm version patch && git push --tags",
     "prepublishOnly": "npm run build",
     "size": "size-limit",
     "analyze": "size-limit --why",
-    "test:examples": "jest --runInBand --coverage=false --testPathPatterns=test/docs"
+    "test:examples": "jest --runInBand --coverage=false --testPathPatterns=test/docs",
+    "docs:generate": "npm run build && node scripts/generate-agent-docs.mjs",
+    "docs:check": "npm run build && node scripts/generate-agent-docs.mjs --check"
   },
   "prettier": {
     "printWidth": 80,
@@ -119,5 +124,6 @@
   },
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "4.63.5"
-  }
+  },
+  "description": "AI-agent-friendly HTTP client with no core runtime dependencies, typed API repositories, retries, caching, and React hooks."
 }

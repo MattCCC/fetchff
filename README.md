@@ -95,6 +95,42 @@ To address these challenges, the `fetchf()` provides several enhancements:
 - **Native `fetch()` Support**: Utilizes the built-in `fetch()` API, providing a modern and native solution for making HTTP requests.
 - **Custom Interceptors**: Includes `onRequest`, `onResponse`, and `onError` interceptors for flexible request and response handling.
 
+## AI coding agents
+
+fetchff is an **AI-agent-friendly HTTP client with no core runtime dependencies**.
+The npm package includes documentation for its exact installed version, so coding
+agents can read the API locally without a documentation service or network access.
+
+- [llms.txt](./llms.txt): concise documentation index, also available at `docs/llms.txt`.
+- [llms-full.txt](./docs/llms-full.txt): the README, complete TypeScript declarations,
+  integration skill, and examples in one generated text file.
+- [API reference](./docs/api-reference.json): machine-readable public exports and
+  expanded configuration properties, with documented defaults and deprecations.
+- [fetchff skill](./skills/fetchff/SKILL.md): integration guidance for agents using
+  fetchff in an application.
+- [AGENTS.md](./AGENTS.md): instructions for agents contributing to this repository.
+- [Request examples](./docs/examples/example-agent-recipes.ts) and
+  [React example](./docs/examples/example-react.ts): type-checked recipes exercised
+  by tests with mocked requests. All files in `docs/examples/` are tested.
+
+In an installed project, start at `node_modules/fetchff/llms.txt`. Package managers
+with another layout can resolve it with `require.resolve('fetchff/llms.txt')`.
+Point your agent at `skills/fetchff/SKILL.md` in that same package, or copy that
+folder into the skill directory supported by your agent. Shipping these files
+makes them available locally; automatic loading depends on the agent's setup.
+
+`docs/api-reference.json` records the package version and source hashes. It is a
+TypeScript API inventory, not a JSON Schema for JavaScript callbacks. Read its
+`modules` for exports and `configuration` for inherited option types. The complete
+declaration bundles also include supporting types. Match its `version` to the
+installed `package.json`; each release ships its own snapshot.
+
+Maintainers generate these files from the same README, declaration bundles, skill,
+and examples with `npm run docs:generate`. CI checks for drift with
+`npm run docs:check`, and `npm pack` regenerates them before packaging. The assets
+are package files and are never imported by the runtime bundles. The index follows
+the [llms.txt proposal](https://llmstxt.org/).
+
 ## ✔️ Install
 
 [![NPM](https://nodei.co/npm/fetchff.png)](https://npmjs.org/package/fetchff)
@@ -2613,7 +2649,8 @@ const { data: book } = await fetchf<Book, NewBook>('/api/books', {
   `RequestConfig`.
 - **`ErrorHandlingStrategy`** is the union of supported error strategies.
 
-See packaged `dist/index.d.ts` for all exported types and exact signatures.
+See the [generated API reference](./docs/api-reference.json) and packaged
+`dist/index.d.ts` for all exported types and exact signatures.
 
 ### Typings for `createApiFetcher()`
 

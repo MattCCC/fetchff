@@ -1,0 +1,1853 @@
+{
+  "schemaVersion": 1,
+  "package": "fetchff",
+  "version": "4.3.0",
+  "generatedBy": "scripts/generate-agent-docs.mjs",
+  "sources": {
+    "README.md": "8e2c0fb2391dc87936e8d27a61f9d0204bd8f034f3c158a4b1e3bbb047fbf783",
+    "skills/fetchff/SKILL.md": "20deea90b3baf455ac29b72c788b2d065ab54c69aefac07c126e400e9307042f",
+    "dist/index.d.ts": "edff5779bf55b5cad3d5ea86123aec2e28994eb1d3375a254592fcd9b8d21cde",
+    "dist/react/index.d.ts": "5776e433b931b958db6316b25be7edb1a1223e803077466bc182ff4c80aa505c",
+    "docs/examples/example-agent-recipes.ts": "ca236767fa6b40ab3003793fe5f26559afc97599c4326795bf97ae4c6429ac97",
+    "docs/examples/example-basic.ts": "02da27f7cf95d49039edb840006ee97e942feb86d6bbfedf37651ef6dca88f31",
+    "docs/examples/example-custom-headers.ts": "ccf053d3c8fc66ca71e7d9ffddef6c1e5bf94e8addf6bfc65b83abae528e53f9",
+    "docs/examples/example-error-strategy-defaultResponse.ts": "86a6ba2a53b4950dc2bf12fced09395bb68621eb87c2f61acf2b6fd1575b68ec",
+    "docs/examples/example-error-strategy-reject.ts": "b63a49a53655c3fe0ea59d32537953c9d0fa03a7b0ea63d59c577e796c88a9fb",
+    "docs/examples/example-error-strategy-silent.ts": "4469a288da973a8252ab89a559055fdf9567f6a63987342cf3523a0ec07c20f7",
+    "docs/examples/example-error-strategy-softFail.ts": "d7bcdb1d0555cde919bb26d35e5ebe1c89ed23737216fa09c618a8206d3059f7",
+    "docs/examples/example-react.ts": "76698a810310f87ac2b8b0ee0d401c42728834bead5defd1c06de195455faab9",
+    "docs/examples/example-request-chaining.ts": "16e955df5cc79e0b7144a0170ddb1e4331f950828d41464a34fcc37cbc06b361",
+    "docs/examples/example-typescript.ts": "05bb14bba361a32cb889e1b727369914f594a9f39fed04c8612259ef125a2f35"
+  },
+  "notes": [
+    "TypeScript API inventory, not JSON Schema. Declaration bundles include supporting types.",
+    "Defaults and deprecations come from JSDoc; defaults may depend on the environment or entrypoint.",
+    "Configuration expands inherited properties, excluding internal underscore-prefixed fields."
+  ],
+  "modules": {
+    "fetchff": {
+      "declarations": "dist/index.d.ts",
+      "exports": [
+        {
+          "name": "ApiHandlerConfig",
+          "kind": "type",
+          "declaration": "type ApiHandlerConfig<EndpointTypes> = RequestConfig & RequireApiUrlOrBaseURL & {\n    endpoints: EndpointsConfig<EndpointTypes>;\n};",
+          "description": "Configuration for the API handler, including API URL and endpoints."
+        },
+        {
+          "name": "ApiHandlerDefaultMethods",
+          "kind": "type",
+          "declaration": "type ApiHandlerDefaultMethods<EndpointTypes> = {\n    config: ApiHandlerConfig<EndpointTypes>;\n    endpoints: EndpointsConfig<EndpointTypes>;\n    request: RequestEndpointFunction<EndpointTypes>;\n};",
+          "description": "Defines the default methods available within the API handler.\n\nThis includes configuration, endpoint settings, request handler, instance retrieval, and a generic request method."
+        },
+        {
+          "name": "ApiHandlerMethods",
+          "kind": "type",
+          "declaration": "type ApiHandlerMethods<EndpointTypes extends object, EndpointsSettings> = EndpointsRecord<EndpointTypes> & EndpointsConfigPart<EndpointsSettings, EndpointTypes> & ApiHandlerDefaultMethods<EndpointTypes>;",
+          "description": "Provides the methods available from the API handler, combining endpoint record types, endpoints configuration,\nand default methods."
+        },
+        {
+          "name": "BodyPayload",
+          "kind": "type",
+          "declaration": "declare type BodyPayload<PayloadType = DefaultPayload> = BodyInit | (PayloadType & EmptyObject) | PayloadType[] | null;",
+          "description": ""
+        },
+        {
+          "name": "CacheBusterFunction",
+          "kind": "type",
+          "declaration": "type CacheBusterFunction<_ResponseData = DefaultResponse, _RequestBody = DefaultPayload, _QueryParams = DefaultParams, _PathParams = DefaultUrlParams> = <ResponseData = _ResponseData, RequestBody = _RequestBody, QueryParams = _QueryParams, PathParams = _PathParams>(config: RequestConfig<ResponseData, QueryParams, PathParams, RequestBody>) => boolean;",
+          "description": ""
+        },
+        {
+          "name": "CacheEntry",
+          "kind": "type",
+          "declaration": "interface CacheEntry<T> {\n    data: T;\n    time: number;\n    stale?: number;\n    expiry?: number;\n}",
+          "description": ""
+        },
+        {
+          "name": "CacheKeyFunction",
+          "kind": "type",
+          "declaration": "type CacheKeyFunction<_ResponseData = DefaultResponse, _RequestBody = DefaultPayload, _QueryParams = DefaultParams, _PathParams = DefaultUrlParams> = <ResponseData = _ResponseData, RequestBody = _RequestBody, QueryParams = _QueryParams, PathParams = _PathParams>(config: RequestConfig<ResponseData, QueryParams, PathParams, RequestBody>) => string;",
+          "description": ""
+        },
+        {
+          "name": "CacheOptions",
+          "kind": "type",
+          "declaration": "interface CacheOptions<ResponseData = DefaultResponse, QueryParams = DefaultParams, PathParams = DefaultUrlParams, RequestBody = DefaultPayload> {\n    cacheTime?: number;\n    staleTime?: number;\n    cacheKey?: CacheKeyFunction<ResponseData, RequestBody, QueryParams, PathParams> | string | null;\n    cacheBuster?: CacheBusterFunction<ResponseData, RequestBody, QueryParams, PathParams>;\n    skipCache?: CacheSkipFunction<ResponseData, RequestBody, QueryParams, PathParams>;\n    cacheErrors?: boolean;\n    cacheStore?: CacheStore;\n    etag?: boolean;\n    _isAutoKey?: boolean;\n    _prevKey?: string | null;\n}",
+          "description": "Configuration object for cache related options"
+        },
+        {
+          "name": "CacheSkipFunction",
+          "kind": "type",
+          "declaration": "type CacheSkipFunction<_ResponseData = DefaultResponse, _RequestBody = DefaultPayload, _QueryParams = DefaultParams, _PathParams = DefaultUrlParams> = <ResponseData = _ResponseData, RequestBody = _RequestBody, QueryParams = _QueryParams, PathParams = _PathParams>(response: FetchResponse<ResponseData, RequestBody, QueryParams, PathParams>, config: RequestConfig<ResponseData, QueryParams, PathParams, RequestBody>) => boolean;",
+          "description": ""
+        },
+        {
+          "name": "CacheStore",
+          "kind": "type",
+          "declaration": "interface CacheStore {\n    get(key: string): CacheEntry<StoredResponse> | null | undefined | Promise<CacheEntry<StoredResponse> | null | undefined>;\n    set(key: string, entry: CacheEntry<StoredResponse>): unknown;\n    delete(key: string): unknown;\n}",
+          "description": "A store that keeps cached responses beyond the in-memory cache, e.g. in localStorage, IndexedDB or AsyncStorage.\nIts methods can be synchronous or return promises, so e.g. a `Map` can be used as well."
+        },
+        {
+          "name": "CustomFetcher",
+          "kind": "type",
+          "declaration": "type CustomFetcher = <ResponseData = DefaultResponse, RequestBody = DefaultPayload, QueryParams = DefaultParams, PathParams = DefaultUrlParams>(url: string, config?: RequestConfig<ResponseData, QueryParams, PathParams, RequestBody> | null) => PromiseLike<FetchResponse<ResponseData, RequestBody, QueryParams, PathParams>> | FetchResponse<ResponseData, RequestBody, QueryParams, PathParams> | Response | PromiseLike<Response> | PromiseLike<unknown>;",
+          "description": ""
+        },
+        {
+          "name": "DefaultParams",
+          "kind": "type",
+          "declaration": "type DefaultParams = Record<string, any> | URLSearchParams | NameValuePair[] | EmptyObject | null;",
+          "description": ""
+        },
+        {
+          "name": "DefaultPayload",
+          "kind": "type",
+          "declaration": "type DefaultPayload = Record<string, any>;",
+          "description": ""
+        },
+        {
+          "name": "DefaultRequestType",
+          "kind": "type",
+          "declaration": "type DefaultRequestType = {\n    response?: DefaultResponse;\n    body?: DefaultPayload;\n    params?: QueryParams;\n    urlPathParams?: UrlPathParams;\n};",
+          "description": ""
+        },
+        {
+          "name": "DefaultResponse",
+          "kind": "type",
+          "declaration": "type DefaultResponse = any;",
+          "description": ""
+        },
+        {
+          "name": "DefaultUrlParams",
+          "kind": "type",
+          "declaration": "type DefaultUrlParams = Record<string, any>;",
+          "description": ""
+        },
+        {
+          "name": "DownloadProgress",
+          "kind": "type",
+          "declaration": "interface DownloadProgress {\n    loaded: number;\n    total?: number;\n    progress?: number;\n}",
+          "description": "The download progress of a response body."
+        },
+        {
+          "name": "EmptyObject",
+          "kind": "type",
+          "declaration": "type EmptyObject = {\n    [emptyObjectSymbol]?: never;\n};",
+          "description": ""
+        },
+        {
+          "name": "Endpoint",
+          "kind": "type",
+          "declaration": "type Endpoint<T extends DefaultRequestType = DefaultRequestType> = EndpointFunction<T>;",
+          "description": "Represents an API endpoint definition with optional type parameters for various request and response components."
+        },
+        {
+          "name": "EndpointReq",
+          "kind": "type",
+          "declaration": "type EndpointReq<ResponseData extends DefaultResponse | undefined = DefaultResponse, RequestBody extends DefaultPayload | undefined = DefaultPayload, QueryParams extends DefaultParams | undefined = DefaultParams, UrlPathParams extends DefaultUrlParams | undefined = DefaultUrlParams> = Endpoint<Req<ResponseData, RequestBody, QueryParams, UrlPathParams>>;",
+          "description": ""
+        },
+        {
+          "name": "EndpointsConfig",
+          "kind": "type",
+          "declaration": "type EndpointsConfig<EndpointTypes> = Record<keyof EndpointTypes | string, RequestConfigUrlRequired>;",
+          "description": "Configuration for API endpoints, where each key is an endpoint name or string, and the value is the request configuration."
+        },
+        {
+          "name": "ErrorHandlingStrategy",
+          "kind": "type",
+          "declaration": "type ErrorHandlingStrategy = 'reject' | 'silent' | 'defaultResponse' | 'softFail';",
+          "description": ""
+        },
+        {
+          "name": "EventProvider",
+          "kind": "type",
+          "declaration": "type EventProvider = (handler: () => void) => () => void;",
+          "description": "Subscribe to an event and return a cleanup function"
+        },
+        {
+          "name": "ExtendedRequestConfig",
+          "kind": "type",
+          "declaration": "interface ExtendedRequestConfig<ResponseData = any, RequestBody = any, QueryParams_ = any, PathParams = any> extends Omit<RequestInit, 'body'>, CacheOptions {\n    strategy?: ErrorHandlingStrategy;\n    defaultResponse?: any;\n    flattenResponse?: boolean;\n    select?: <T = ResponseData, R = any>(data: T) => R;\n    cancellable?: boolean;\n    rejectCancelled?: boolean;\n    refetchOnFocus?: boolean;\n    focusThrottleInterval?: number;\n    refetchOnReconnect?: boolean;\n    immediate?: boolean;\n    keepPreviousData?: boolean;\n    initialData?: ResponseData;\n    urlPathParams?: UrlPathParams<PathParams>;\n    retry?: RetryConfig<ResponseData, RequestBody, QueryParams_, PathParams>;\n    url?: string;\n    method?: Method | string;\n    baseURL?: string;\n    apiUrl?: string;\n    headers?: HeadersInit;\n    params?: QueryParams<QueryParams_>;\n    withCredentials?: boolean;\n    signal?: AbortSignal;\n    body?: BodyPayload<RequestBody>;\n    data?: BodyPayload<RequestBody>;\n    onUploadProgress?: (progress: UploadProgress) => void;\n    onDownloadProgress?: (progress: DownloadProgress) => void;\n    onRequest?: RequestInterceptor<ResponseData, RequestBody, QueryParams_, PathParams> | RequestInterceptor<ResponseData, RequestBody, QueryParams_, PathParams>[];\n    onResponse?: ResponseInterceptor<ResponseData, RequestBody, QueryParams_, PathParams> | ResponseInterceptor<ResponseData, RequestBody, QueryParams_, PathParams>[];\n    onError?: ErrorInterceptor<ResponseData, RequestBody, QueryParams_, PathParams> | ErrorInterceptor<ResponseData, RequestBody, QueryParams_, PathParams>[];\n    onRetry?: RetryInterceptor<ResponseData, RequestBody, QueryParams_, PathParams> | RetryInterceptor<ResponseData, RequestBody, QueryParams_, PathParams>[];\n    onLoadingSlow?: LoadingSlowInterceptor<ResponseData, RequestBody, QueryParams_, PathParams> | LoadingSlowInterceptor<ResponseData, RequestBody, QueryParams_, PathParams>[];\n    timeout?: number;\n    loadingTimeout?: number;\n    dedupeTime?: number;\n    pollingInterval?: number;\n    pollingDelay?: number;\n    maxPollingAttempts?: number;\n    shouldStopPolling?: PollingFunction<ResponseData, RequestBody, QueryParams_, PathParams>;\n    refreshWhenHidden?: boolean;\n    refreshWhenOffline?: boolean;\n    parser?: (response: Response) => Promise<any>;\n    responseType?: 'json' | 'text' | 'blob' | 'arrayBuffer' | 'formData' | 'stream';\n    fetcher?: CustomFetcher | null;\n    logger?: FetcherLogger | null;\n    enabled?: boolean;\n    refetchOnWindowFocus?: boolean;\n    onSuccess?: any;\n    onSettled?: any;\n    suspense?: boolean;\n    retryOnMount?: boolean;\n    refetchInterval?: number;\n    fallbackData?: any;\n    dedupingInterval?: number;\n    refreshInterval?: number;\n    refreshIntervalEnabled?: boolean;\n    revalidateOnReconnect?: boolean;\n    revalidateOnFocus?: boolean;\n    queryFn?: CustomFetcher | null;\n    queryKey?: string | null;\n}",
+          "description": "ExtendedRequestConfig<ResponseData, RequestBody, QueryParams, PathParams>\n\nThis interface extends the standard `RequestInit` from the Fetch API, providing additional options\nfor handling requests, including custom error handling strategies, request interception, and more."
+        },
+        {
+          "name": "ExtendedResponse",
+          "kind": "type",
+          "declaration": "interface ExtendedResponse<ResponseData = DefaultResponse, RequestBody = DefaultPayload, QueryParams = DefaultParams, PathParams = DefaultUrlParams> extends Omit<Response, 'headers' | 'clone'> {\n    clone(): ExtendedResponse<ResponseData, RequestBody, QueryParams, PathParams>;\n    data: ResponseData extends [\n        unknown\n    ] ? any : ResponseData;\n    error: ResponseError<ResponseData, RequestBody, QueryParams, PathParams> | null;\n    headers: HeadersObject & HeadersInit;\n    config: RequestConfig<ResponseData, QueryParams, PathParams, RequestBody>;\n    mutate: (data: FetchResponse<ResponseData, RequestBody, QueryParams, PathParams>['data'], mutationSettings?: MutationSettings) => Promise<FetchResponse<ResponseData, RequestBody, QueryParams, PathParams> | null>;\n    isFetching: boolean;\n    isSuccess: boolean;\n    isError: boolean;\n}",
+          "description": ""
+        },
+        {
+          "name": "FetchResponse",
+          "kind": "type",
+          "declaration": "type FetchResponse<ResponseData = any, RequestBody = any, QueryParams = any, PathParams = any> = ExtendedResponse<ResponseData, RequestBody, QueryParams, PathParams>;",
+          "description": "Represents the response from a `fetchf()` request."
+        },
+        {
+          "name": "FetcherConfig",
+          "kind": "type",
+          "declaration": "type FetcherConfig<ResponseData = any, RequestBody = any, QueryParams = any, PathParams = any> = Omit<ExtendedRequestConfig<ResponseData, RequestBody, QueryParams, PathParams>, 'url'> & {\n    url: string;\n    cacheKey?: string | null;\n};",
+          "description": ""
+        },
+        {
+          "name": "FetcherLogger",
+          "kind": "type",
+          "declaration": "interface FetcherLogger extends Partial<Console> {\n    warn(message?: any, ...optionalParams: any[]): void;\n    error?(message?: any, ...optionalParams: any[]): void;\n}",
+          "description": ""
+        },
+        {
+          "name": "HeadersObject",
+          "kind": "type",
+          "declaration": "interface HeadersObject {\n    [key: string]: string;\n}",
+          "description": ""
+        },
+        {
+          "name": "Method",
+          "kind": "type",
+          "declaration": "type Method = 'get' | 'GET' | 'delete' | 'DELETE' | 'head' | 'HEAD' | 'options' | 'OPTIONS' | 'post' | 'POST' | 'put' | 'PUT' | 'patch' | 'PATCH' | 'purge' | 'PURGE' | 'link' | 'LINK' | 'unlink' | 'UNLINK';",
+          "description": ""
+        },
+        {
+          "name": "MutationSettings",
+          "kind": "type",
+          "declaration": "interface MutationSettings {\n    refetch?: boolean;\n}",
+          "description": ""
+        },
+        {
+          "name": "NativeFetch",
+          "kind": "type",
+          "declaration": "type NativeFetch = typeof fetch;",
+          "description": ""
+        },
+        {
+          "name": "OpenApiEndpoint",
+          "kind": "type",
+          "declaration": "type OpenApiEndpoint<Paths, Path extends keyof Paths, Method extends OpenApiMethod, Operation = OpenApiOperation<Paths, Path, Method>> = Endpoint<{\n    response: Operation extends {\n        responses: infer Responses;\n    } ? OrUndefined<OpenApiContent<Responses[Extract<keyof Responses, OpenApiSuccessStatus>]>> : DefaultResponse;\n    body: Operation extends {\n        requestBody?: infer Body;\n    } ? OrUndefined<OpenApiContent<NonNullable<Body>>> : undefined;\n    params: Operation extends {\n        parameters: {\n            query?: infer Query;\n        };\n    } ? OrUndefined<NonNullable<Query>> : undefined;\n    urlPathParams: Operation extends {\n        parameters: {\n            path?: infer PathParams;\n        };\n    } ? OrUndefined<NonNullable<PathParams>> : undefined;\n}>;",
+          "description": "The types of an endpoint of `createApiFetcher()` taken from an OpenAPI schema, as generated by openapi-typescript:\nthe data of its successful responses, its request body, its query parameters and its path parameters."
+        },
+        {
+          "name": "PollingFunction",
+          "kind": "type",
+          "declaration": "type PollingFunction<ResponseData = DefaultResponse, RequestBody = DefaultPayload, QueryParams = DefaultParams, PathParams = DefaultUrlParams> = (response: FetchResponse<ResponseData, RequestBody, QueryParams, PathParams>, attempts: number) => boolean;",
+          "description": ""
+        },
+        {
+          "name": "QueryParams",
+          "kind": "type",
+          "declaration": "declare type QueryParams<ParamsType = DefaultParams> = (ParamsType & EmptyObject) | URLSearchParams | NameValuePair[] | EmptyObject | null;",
+          "description": ""
+        },
+        {
+          "name": "RefetchFunction",
+          "kind": "type",
+          "declaration": "type RefetchFunction<ResponseData = DefaultResponse, RequestBody = DefaultPayload, QueryParams = DefaultParams, PathParams = DefaultUrlParams> = (forceRefresh?: boolean | any, requestConfig?: RequestConfig<ResponseData, QueryParams, PathParams, RequestBody>) => Promise<FetchResponse<ResponseData, RequestBody, QueryParams, PathParams> | null>;",
+          "description": ""
+        },
+        {
+          "name": "Req",
+          "kind": "type",
+          "declaration": "type Req<ResponseData = DefaultResponse, RequestBody = DefaultPayload, QueryParams = DefaultParams, UrlPathParams = DefaultUrlParams> = {\n    response: ResponseData;\n    params: QueryParams;\n    urlPathParams: UrlPathParams;\n    body: RequestBody;\n};",
+          "description": "A short-hand type to create a generic request structure with customizable types for response data, request body, query parameters, and URL path parameters."
+        },
+        {
+          "name": "RequestConfig",
+          "kind": "type",
+          "declaration": "type RequestConfig<ResponseData = any, QueryParams = any, PathParams = any, RequestBody = any> = ExtendedRequestConfig<ResponseData, RequestBody, QueryParams, PathParams>;",
+          "description": ""
+        },
+        {
+          "name": "RequestConfigUrlRequired",
+          "kind": "type",
+          "declaration": "type RequestConfigUrlRequired = Omit<RequestConfig, 'url'> & {\n    url: string;\n};",
+          "description": ""
+        },
+        {
+          "name": "RequestEndpointFunction",
+          "kind": "type",
+          "declaration": "interface RequestEndpointFunction<EndpointTypes> {\n    <O extends Partial<DefaultRequestType> = {}>(endpointNameOrUrl: keyof EndpointTypes | string, requestConfig?: RequestConfig<MergeEndpointShape<O, DefaultRequestType>['response'], MergeEndpointShape<O, DefaultRequestType>['params'], MergeEndpointShape<O, DefaultRequestType>['urlPathParams'], MergeEndpointShape<O, DefaultRequestType>['body']>): Promise<FetchResponse<MergeEndpointShape<O, DefaultRequestType>['response'], MergeEndpointShape<O, DefaultRequestType>['body'], MergeEndpointShape<O, DefaultRequestType>['params'], MergeEndpointShape<O, DefaultRequestType>['urlPathParams']>>;\n}",
+          "description": ""
+        },
+        {
+          "name": "ResponseError",
+          "kind": "type",
+          "declaration": "interface ResponseError<ResponseData = DefaultResponse, RequestBody = DefaultPayload, QueryParams = DefaultParams, PathParams = DefaultUrlParams> extends Error {\n    status: number;\n    statusText: string;\n    isCancelled: boolean;\n    request: RequestConfig<ResponseData, QueryParams, PathParams, RequestBody>;\n    config: RequestConfig<ResponseData, QueryParams, PathParams, RequestBody>;\n    response: FetchResponse<ResponseData, RequestBody, QueryParams, PathParams> | null;\n}",
+          "description": ""
+        },
+        {
+          "name": "RetryConfig",
+          "kind": "type",
+          "declaration": "interface RetryConfig<ResponseData = DefaultResponse, RequestBody = DefaultPayload, QueryParams = DefaultParams, PathParams = DefaultUrlParams> {\n    retries?: number;\n    delay?: number;\n    backoff?: number;\n    maxDelay?: number;\n    resetTimeout?: boolean;\n    retryOn?: number[];\n    methods?: (Method | string)[];\n    jitter?: boolean | ((delay: number) => number);\n    shouldRetry?: RetryFunction<ResponseData, RequestBody, QueryParams, PathParams>;\n}",
+          "description": "Configuration object for retry related options"
+        },
+        {
+          "name": "RetryFunction",
+          "kind": "type",
+          "declaration": "type RetryFunction<ResponseData = DefaultResponse, RequestBody = DefaultPayload, QueryParams = DefaultParams, PathParams = DefaultUrlParams> = (response: FetchResponse<ResponseData, RequestBody, QueryParams, PathParams>, attempt: number) => Promise<boolean | null> | boolean | null;",
+          "description": ""
+        },
+        {
+          "name": "StoredResponse",
+          "kind": "type",
+          "declaration": "interface StoredResponse<ResponseData = unknown> {\n    data: ResponseData;\n    status?: number;\n    statusText?: string;\n    headers?: Record<string, string>;\n}",
+          "description": "The copy of a response that is saved in a cache store."
+        },
+        {
+          "name": "UploadProgress",
+          "kind": "type",
+          "declaration": "interface UploadProgress {\n    loaded: number;\n    total?: number;\n    progress?: number;\n}",
+          "description": "The upload progress of a request body."
+        },
+        {
+          "name": "UrlPathParams",
+          "kind": "type",
+          "declaration": "declare type UrlPathParams<UrlParamsType = DefaultUrlParams> = ([\n    UrlParamsType\n] extends [\n    DefaultUrlParams\n] ? UrlParamsType & EmptyObject : UrlParamsType) | EmptyObject | null;",
+          "description": ""
+        },
+        {
+          "name": "UseFetcherResult",
+          "kind": "type",
+          "declaration": "interface UseFetcherResult<ResponseData = DefaultResponse, RequestBody = DefaultPayload, QueryParams = DefaultParams, PathParams = DefaultUrlParams> {\n    data: FetchResponse<ResponseData, RequestBody, QueryParams, PathParams>['data'] | null;\n    error: FetchResponse<ResponseData, RequestBody, QueryParams, PathParams>['error'] | null;\n    isFirstFetch: boolean;\n    isFetching: boolean;\n    isLoading: boolean;\n    isSuccess: boolean;\n    isError: boolean;\n    isRefetching: boolean;\n    mutate: (data: FetchResponse<ResponseData, RequestBody, QueryParams, PathParams>['data'], mutationSettings?: MutationSettings) => Promise<FetchResponse<ResponseData, RequestBody, QueryParams, PathParams> | null>;\n    refetch: RefetchFunction<ResponseData, RequestBody, QueryParams, PathParams>;\n    config: FetchResponse<ResponseData, RequestBody, QueryParams, PathParams>['config'] | undefined;\n    headers: FetchResponse<ResponseData, RequestBody, QueryParams, PathParams>['headers'] | undefined;\n}",
+          "description": ""
+        },
+        {
+          "name": "abortRequest",
+          "kind": "value",
+          "declaration": "declare function abortRequest(key: string | null, error?: DOMException | Error | null | string): Promise<void>;",
+          "description": "Removes a request from the queue and clears its timeout."
+        },
+        {
+          "name": "addTimeout",
+          "kind": "value",
+          "declaration": "addTimeout: (key: string, cb: TimeoutCallback, ms: number) => void",
+          "description": ""
+        },
+        {
+          "name": "buildConfig",
+          "kind": "value",
+          "declaration": "declare function buildConfig<ResponseData, RequestBody, QueryParams, PathParams>(url: string, reqConfig?: RequestConfig<ResponseData, QueryParams, PathParams, RequestBody> | null): RequestConfig<ResponseData, QueryParams, PathParams, RequestBody>;",
+          "description": "Build request configuration from defaults and overrides.\nThis function merges the default configuration with the provided request configuration,"
+        },
+        {
+          "name": "createAbortError",
+          "kind": "value",
+          "declaration": "declare function createAbortError(message: string, name: string): DOMException | Error;",
+          "description": "Creates an abort/timeout error compatible with all JS runtimes.\nFalls back to a plain Error with the correct `name` when DOMException is unavailable (e.g. React Native)."
+        },
+        {
+          "name": "createApiFetcher",
+          "kind": "value",
+          "declaration": "declare function createApiFetcher<EndpointTypes extends object, EndpointsSettings = never>(config: ApiHandlerConfig<EndpointTypes>): ApiHandlerMethods<EndpointTypes, EndpointsSettings>;",
+          "description": "Creates an instance of API Handler.\nIt creates an API fetcher function using native fetch() or a custom fetcher if passed as \"fetcher\"."
+        },
+        {
+          "name": "deleteCache",
+          "kind": "value",
+          "declaration": "declare function deleteCache(key: string, removeExpired?: boolean): void;",
+          "description": "Invalidates (deletes) a cache entry."
+        },
+        {
+          "name": "fetchf",
+          "kind": "value",
+          "declaration": "declare function fetchf<ResponseData = DefaultResponse, RequestBody = DefaultPayload, QueryParams = DefaultParams, PathParams = DefaultUrlParams>(url: string, reqConfig?: RequestConfig<ResponseData, QueryParams, PathParams, RequestBody> | null): Promise<FetchResponse<ResponseData, RequestBody, QueryParams, PathParams>>;",
+          "description": "Sends an HTTP request to the specified URL using the provided configuration and returns a typed response."
+        },
+        {
+          "name": "fetchff",
+          "kind": "value",
+          "declaration": "declare function fetchf<ResponseData = DefaultResponse, RequestBody = DefaultPayload, QueryParams = DefaultParams, PathParams = DefaultUrlParams>(url: string, reqConfig?: RequestConfig<ResponseData, QueryParams, PathParams, RequestBody> | null): Promise<FetchResponse<ResponseData, RequestBody, QueryParams, PathParams>>;",
+          "description": "Sends an HTTP request to the specified URL using the provided configuration and returns a typed response."
+        },
+        {
+          "name": "generateCacheKey",
+          "kind": "value",
+          "declaration": "declare function generateCacheKey(config: RequestConfig, cacheKeyCheck?: boolean): string;",
+          "description": "Generates a unique cache key for a given URL and fetch options, ensuring that key factors\nlike method, headers, body, and other options are included in the cache key.\nHeaders and other objects are sorted by key to ensure consistent cache keys."
+        },
+        {
+          "name": "getCache",
+          "kind": "value",
+          "declaration": "declare function getCache<ResponseData, RequestBody, QueryParams, PathParams>(key: string | null): CacheEntry<FetchResponse<ResponseData, RequestBody, QueryParams, PathParams>> | null | undefined;",
+          "description": "Retrieves a cache entry if it exists and is not expired."
+        },
+        {
+          "name": "getCachedResponse",
+          "kind": "value",
+          "declaration": "declare function getCachedResponse<ResponseData, RequestBody, QueryParams, PathParams>(cacheKey: string | null, cacheTime: number | undefined, requestConfig: RequestConfig<ResponseData, QueryParams, PathParams, RequestBody>): FetchResponse<ResponseData, RequestBody, QueryParams, PathParams> | null;",
+          "description": "Retrieves a cached response if available and valid, otherwise returns null."
+        },
+        {
+          "name": "getDefaultConfig",
+          "kind": "value",
+          "declaration": "declare function getDefaultConfig(): RequestConfig;",
+          "description": "Returns a shallow copy of the current default configuration."
+        },
+        {
+          "name": "getInFlightPromise",
+          "kind": "value",
+          "declaration": "declare function getInFlightPromise<T = unknown>(key: string | null, dedupeTime: number): Promise<T> | null;",
+          "description": "Retrieves the in-flight promise for a request key if it exists and is within the dedupeTime interval."
+        },
+        {
+          "name": "isSlowConnection",
+          "kind": "value",
+          "declaration": "isSlowConnection: () => boolean",
+          "description": "Detects if the user is on a slow network connection"
+        },
+        {
+          "name": "mutate",
+          "kind": "value",
+          "declaration": "declare function mutate<ResponseData = DefaultResponse, RequestBody = DefaultPayload, QueryParams = DefaultParams, PathParams = DefaultUrlParams>(key: string | null, newData: ResponseData, settings?: MutationSettings): Promise<FetchResponse<ResponseData, RequestBody, QueryParams, PathParams> | null>;",
+          "description": "Mutates a cache entry with new data and optionally revalidates it."
+        },
+        {
+          "name": "removeRevalidators",
+          "kind": "value",
+          "declaration": "declare function removeRevalidators(type: EventType): void;",
+          "description": "Removes all revalidators associated with the specified event type."
+        },
+        {
+          "name": "revalidate",
+          "kind": "value",
+          "declaration": "declare function revalidate<T = unknown>(key: string | null, isStaleRevalidation?: boolean): Promise<T | null | FetchResponse>;",
+          "description": "Revalidates an entry by executing the registered revalidation function."
+        },
+        {
+          "name": "revalidateAll",
+          "kind": "value",
+          "declaration": "declare function revalidateAll(type: EventType, isStaleRevalidation?: boolean, isThrottled?: boolean): void;",
+          "description": "Triggers revalidation for all registered entries based on the given event type.\nFor example, if it's a 'focus' event, it will revalidate entries that have the `refetchOnFocus` flag set.\nUpdates the timestamp and invokes the revalidator function for each applicable entry."
+        },
+        {
+          "name": "setCache",
+          "kind": "value",
+          "declaration": "declare function setCache<T = unknown>(key: string, data: T, ttl?: number, staleTime?: number): void;",
+          "description": "Sets a new cache entry or updates an existing one, with optional TTL (time-to-live)."
+        },
+        {
+          "name": "setDefaultConfig",
+          "kind": "value",
+          "declaration": "declare function setDefaultConfig(customConfig: Partial<RequestConfig>): Partial<RequestConfig>;",
+          "description": "Overwrites the default configuration with the provided custom configuration."
+        },
+        {
+          "name": "setEventProvider",
+          "kind": "value",
+          "declaration": "declare function setEventProvider(type: EventType, provider: EventProvider): void;",
+          "description": "Registers a custom event provider for 'focus' or 'online' events.\nUseful for non-browser environments like React Native."
+        },
+        {
+          "name": "subscribe",
+          "kind": "value",
+          "declaration": "declare function subscribe<T>(key: string | null, fn: (response: T) => void): () => void;",
+          "description": ""
+        }
+      ]
+    },
+    "fetchff/react": {
+      "declarations": "dist/react/index.d.ts",
+      "exports": [
+        {
+          "name": "useFetcher",
+          "kind": "value",
+          "declaration": "declare function useFetcher<ResponseData = DefaultResponse, RequestBody = DefaultPayload, QueryParams = DefaultParams, PathParams = DefaultUrlParams>(url: string | null, config?: RequestConfig<ResponseData, QueryParams, PathParams, RequestBody>): UseFetcherResult<ResponseData, RequestBody, QueryParams, PathParams>;",
+          "description": "High-performance React hook for fetching data with caching, deduplication, revalidation etc."
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "ApiHandlerConfig": [
+      {
+        "name": "apiUrl",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "Alias for base URL."
+      },
+      {
+        "name": "baseURL",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "The base URL to prepend to the `url` when making the request."
+      },
+      {
+        "name": "body",
+        "optional": true,
+        "type": "any",
+        "description": "Data to be sent as the request body, extending the native Fetch API's `body` option.\nSupports `BodyInit`, objects, arrays, and strings, with automatic serialization."
+      },
+      {
+        "name": "cache",
+        "optional": true,
+        "type": "RequestCache | undefined",
+        "description": "A string indicating how the request will interact with the browser's cache to set request's cache."
+      },
+      {
+        "name": "cacheBuster",
+        "optional": true,
+        "type": "CacheBusterFunction<any, DefaultPayload, DefaultParams, DefaultUrlParams> | undefined",
+        "description": "Cache Buster Function\nIt is called when a cache entry exists and you want to invalidate or refresh the cache under certain conditions",
+        "default": "(config)=>false Busting cache is disabled by default. Return true to change that"
+      },
+      {
+        "name": "cacheErrors",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If true, error responses (non-2xx) will also be cached.",
+        "default": "false"
+      },
+      {
+        "name": "cacheKey",
+        "optional": true,
+        "type": "string | CacheKeyFunction<any, DefaultPayload, DefaultParams, DefaultUrlParams> | null | undefined",
+        "description": "Cache key generator function or string.\nLets you customize how cache entries are identified for requests.\n- You can provide a function that returns a cache key string based on the request config.\n- You can provide a fixed string to use as the cache key.\n- Set to null to use the default cache key generator.",
+        "default": "null (uses the default cache key generator, which considers: method, URL, query params, path params, mode, credentials, cache, redirect, referrer, integrity, headers, and body)"
+      },
+      {
+        "name": "cacheStore",
+        "optional": true,
+        "type": "CacheStore | undefined",
+        "description": "A store that keeps cached responses beyond the in-memory cache, e.g. across page reloads or app restarts.\nIt's an object with `get`, `set` and `delete` methods, which can be synchronous or asynchronous,\nso it can wrap localStorage, IndexedDB, AsyncStorage or any other storage.\n- Successful responses are saved in it whenever they are cached.\n- A request that misses the in-memory cache restores the response from it, if it hasn't expired.\n- Error responses are only cached in memory.",
+        "default": "undefined (in-memory cache only)"
+      },
+      {
+        "name": "cacheTime",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Time in seconds after which the cache entry is removed.\nThis is the time to live (TTL) for the cache entry.\n- Set to `-1` to remove cache as soon as consumer is not using the data (e.g., a component unmounts), it is deleted from cache.\n- Set to `0` to immediately discard of cache. The cache is immediately discarded, forces fetch every time.\n- Set to `undefined` to disable cache (no cache).",
+        "default": "undefined (no cache)"
+      },
+      {
+        "name": "cancellable",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If true, the ongoing previous requests will be automatically cancelled.",
+        "default": "false"
+      },
+      {
+        "name": "credentials",
+        "optional": true,
+        "type": "RequestCredentials | undefined",
+        "description": "A string indicating whether credentials will be sent with the request always, never, or only when sent to a same-origin URL. Sets request's credentials."
+      },
+      {
+        "name": "data",
+        "optional": true,
+        "type": "any",
+        "description": "Alias for \"body\""
+      },
+      {
+        "name": "dedupeTime",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Time window, in miliseconds, during which identical requests are deduplicated (treated as single request).",
+        "default": "0 (0 milliseconds means no deduplication)"
+      },
+      {
+        "name": "dedupingInterval",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "",
+        "deprecated": "Use \"dedupeTime\" instead for controlling request deduplication.\nIf set, requests made within this interval (in milliseconds) will be deduplicated.\nThis property is provided for compatibility with SWR."
+      },
+      {
+        "name": "defaultResponse",
+        "optional": true,
+        "type": "any",
+        "description": "A default response to return if the request fails",
+        "default": "undefined"
+      },
+      {
+        "name": "enabled",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "",
+        "deprecated": "Use the \"immediate\" property instead for controlling request execution.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "endpoints",
+        "optional": false,
+        "type": "EndpointsConfig<EndpointTypes>",
+        "description": ""
+      },
+      {
+        "name": "etag",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If `true`, cached responses of GET and HEAD requests are revalidated with their ETag.\nThe request sends it in the `If-None-Match` header, and when the server answers `304 Not Modified`,\nthe cached response is reused instead of being downloaded and parsed again.\nRequests with an `If-None-Match` header of their own are sent as they are.\nCross-origin servers must expose the `ETag` header and allow the `If-None-Match` header for it.",
+        "default": "true (false for requests with a custom `fetcher`, which may not handle 304 responses)"
+      },
+      {
+        "name": "fallbackData",
+        "optional": true,
+        "type": "any",
+        "description": "",
+        "deprecated": "Use \"defaultResponse\" instead.\nIf set, provides fallback data to use when the request fails or is loading.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "fetcher",
+        "optional": true,
+        "type": "CustomFetcher | null | undefined",
+        "description": "A custom fetcher instance to handle requests instead of the default implementation.\nWhen `null`, the default fetch behavior is used.",
+        "default": "null"
+      },
+      {
+        "name": "flattenResponse",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If `true`, flattens the response object, extracting the data directly instead of keeping it nested."
+      },
+      {
+        "name": "focusThrottleInterval",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "The time (in milliseconds) after a request or its revalidation during which the window regaining focus doesn't revalidate it again.\nIt keeps `refetchOnFocus` from sending requests over and over, e.g. when switching between tabs quickly. 0 revalidates on every focus.",
+        "default": "5000 (5 seconds)"
+      },
+      {
+        "name": "headers",
+        "optional": true,
+        "type": "HeadersInit | undefined",
+        "description": "An object representing the headers to include with the request."
+      },
+      {
+        "name": "immediate",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "Whether to automatically run the request as soon as the handler is created.\n- If `true`, the request is sent immediately (useful for React/Vue hooks).\n- If `false`, you must call a function to trigger the request manually.\nPrimarily used in UI frameworks (e.g., React/Vue hooks); has no effect for direct fetchf() usage.",
+        "default": "true"
+      },
+      {
+        "name": "initialData",
+        "optional": true,
+        "type": "any",
+        "description": "Data to use as the response while there's no cached one, e.g. data rendered on the server.\nA request that uses the cache (with `cacheTime` or `staleTime`) caches it as its response instead of being sent,\nso it's fresh for `staleTime` and then revalidated like other cached responses. It isn't transformed by `select`.\n`useFetcher()` shows it right away, also during server-side rendering.",
+        "default": "undefined"
+      },
+      {
+        "name": "integrity",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "A cryptographic hash of the resource to be fetched by request. Sets request's integrity."
+      },
+      {
+        "name": "keepPreviousData",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If true, keeps the previous data while fetching new data.\nUseful for UI frameworks to avoid showing empty/loading states between requests.\nPrimarily used in UI frameworks (e.g., React/Vue hooks); has no effect for direct fetchf() usage.",
+        "default": "false"
+      },
+      {
+        "name": "keepalive",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "A boolean to set request's keepalive."
+      },
+      {
+        "name": "loadingTimeout",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "The time (in milliseconds) after which a pending request is considered slow and `onLoadingSlow` is called.\nKeep it lower than `timeout`, as requests that time out first are never considered slow. 0 disables it.",
+        "default": "3000 (3 seconds, 6 on slow connections)"
+      },
+      {
+        "name": "logger",
+        "optional": true,
+        "type": "FetcherLogger | null | undefined",
+        "description": "A custom logger instance to handle warnings and errors.\nWhen `null`, logging is disabled.",
+        "default": "null (Logging is disabled)"
+      },
+      {
+        "name": "maxPollingAttempts",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Maximum number of polling attempts before stopping.\nSet to < 1 for unlimited attempts.",
+        "default": "0 (unlimited)"
+      },
+      {
+        "name": "method",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "The HTTP method to use for the request (e.g., 'GET', 'POST', etc.).",
+        "default": "GET"
+      },
+      {
+        "name": "mode",
+        "optional": true,
+        "type": "RequestMode | undefined",
+        "description": "A string to indicate whether the request will use CORS, or will be restricted to same-origin URLs. Sets request's mode."
+      },
+      {
+        "name": "onDownloadProgress",
+        "optional": true,
+        "type": "((progress: DownloadProgress) => void) | undefined",
+        "description": "A function called with the download progress while the response body is being received, e.g. to show the progress of file downloads.\nIt's called whenever a part of the body arrives. The total is known when the response has a `Content-Length` header and isn't compressed.\nIt requires streamed responses, which all modern browsers, Node.js, Deno and Bun support, while e.g. React Native doesn't."
+      },
+      {
+        "name": "onError",
+        "optional": true,
+        "type": "ErrorInterceptor<any, any, any, any> | ErrorInterceptor<any, any, any, any>[] | undefined",
+        "description": "A function to handle errors that occur during the request or response processing."
+      },
+      {
+        "name": "onLoadingSlow",
+        "optional": true,
+        "type": "LoadingSlowInterceptor<any, any, any, any> | LoadingSlowInterceptor<any, any, any, any>[] | undefined",
+        "description": "A function or array of functions called once when a request, including its retries, is still pending after `loadingTimeout` milliseconds.\nUseful to let users know that the request takes longer than usual, e.g. by showing a message or offering to cancel it.\nIt isn't called for background revalidations, and errors it throws are ignored so that they can't break the request."
+      },
+      {
+        "name": "onRequest",
+        "optional": true,
+        "type": "RequestInterceptor<any, any, any, any> | RequestInterceptor<any, any, any, any>[] | undefined",
+        "description": "A function or array of functions to intercept the request before it is sent."
+      },
+      {
+        "name": "onResponse",
+        "optional": true,
+        "type": "ResponseInterceptor<any, any, any, any> | ResponseInterceptor<any, any, any, any>[] | undefined",
+        "description": "A function or array of functions to intercept the response before it is resolved."
+      },
+      {
+        "name": "onRetry",
+        "optional": true,
+        "type": "RetryInterceptor<any, any, any, any> | RetryInterceptor<any, any, any, any>[] | undefined",
+        "description": "A function that is called after each failed request attempt, before the retry delay.\nCan be used for logging, side effects, or modifying the response/config before retrying."
+      },
+      {
+        "name": "onSettled",
+        "optional": true,
+        "type": "any",
+        "description": "",
+        "deprecated": "Use \"onResponse\" or \"onError\" instead for handling settled requests.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "onSuccess",
+        "optional": true,
+        "type": "any",
+        "description": "",
+        "deprecated": "Use \"onResponse\" instead for transforming response data.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "onUploadProgress",
+        "optional": true,
+        "type": "((progress: UploadProgress) => void) | undefined",
+        "description": "A function called with the upload progress while the request body is being sent, e.g. to show the progress of file uploads.\nAs browsers don't report the upload progress of fetch(), requests with a body and this function are sent with XMLHttpRequest there,\nwhich doesn't support fetch() specific options like `mode`, `cache`, `redirect` or `keepalive`.\nElsewhere, e.g. in Node.js, the body is streamed with fetch()."
+      },
+      {
+        "name": "params",
+        "optional": true,
+        "type": "any",
+        "description": "Query parameters to include in the request URL."
+      },
+      {
+        "name": "parser",
+        "optional": true,
+        "type": "((response: Response) => Promise<any>) | undefined",
+        "description": "A custom response parser function to handle response data parsing.\nWhen provided, this function is used instead of the default content-type based parsing.\nUseful for handling custom response formats like XML, CSV, or proprietary data formats.",
+        "default": "undefined (uses built-in content-type based parsing)"
+      },
+      {
+        "name": "pollingDelay",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "The time (in milliseconds) to wait before each polling attempt begins. Adds a delay before each poll is started (including the first one).",
+        "default": "0 (no delay)"
+      },
+      {
+        "name": "pollingInterval",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "The time (in milliseconds) between the end of one polling attempt and the start of the next.\nSet 0 to disable polling.",
+        "default": "0 (polling disabled)"
+      },
+      {
+        "name": "priority",
+        "optional": true,
+        "type": "RequestPriority | undefined",
+        "description": ""
+      },
+      {
+        "name": "queryFn",
+        "optional": true,
+        "type": "CustomFetcher | null | undefined",
+        "description": "",
+        "deprecated": "Use the \"fetcher\" property instead for providing a custom fetch function.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "queryKey",
+        "optional": true,
+        "type": "string | null | undefined",
+        "description": "",
+        "deprecated": "Use the \"cacheKey\" property instead for customizing cache identification.\nThis property is provided for compatibility with React Query and SWR."
+      },
+      {
+        "name": "redirect",
+        "optional": true,
+        "type": "RequestRedirect | undefined",
+        "description": "A string indicating whether request follows redirects, results in an error upon encountering a redirect, or returns the redirect (in an opaque fashion). Sets request's redirect."
+      },
+      {
+        "name": "referrer",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "A string whose value is a same-origin URL, \"about:client\", or the empty string, to set request's referrer."
+      },
+      {
+        "name": "referrerPolicy",
+        "optional": true,
+        "type": "ReferrerPolicy | undefined",
+        "description": "A referrer policy to set request's referrerPolicy."
+      },
+      {
+        "name": "refetchInterval",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "",
+        "deprecated": "Use the \"pollingInterval\" property instead for controlling periodic refetching.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "refetchOnFocus",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If true, automatically revalidates the request when the window regains focus.\nIn browsers, listens for the 'focus' window event.\nCustom providers can be registered via `setEventProvider('focus', provider)`.",
+        "default": "false"
+      },
+      {
+        "name": "refetchOnReconnect",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If true, automatically revalidates the request when network connectivity is restored.\nIn browsers, listens for the 'online' window event.\nOtherwise, requires a custom event provider via `setEventProvider('online', provider)`.",
+        "default": "false"
+      },
+      {
+        "name": "refetchOnWindowFocus",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "",
+        "deprecated": "Use the \"refetchOnFocus\" property instead for controlling refetch on window focus.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "refreshInterval",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "",
+        "deprecated": "Use \"pollingInterval\" instead for periodic refresh of the request.\nIf set, enables periodic refresh of the request at the specified interval (in milliseconds).\nUseful for polling or auto-refresh scenarios.\nThis property is provided for compatibility with SWR."
+      },
+      {
+        "name": "refreshIntervalEnabled",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "",
+        "deprecated": "Use \"pollingInterval\" instead for enabling periodic refresh.\nIf true, enables periodic refresh of the request.\nThis property is provided for compatibility with SWR."
+      },
+      {
+        "name": "refreshWhenHidden",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If `true`, polling continues while the page is hidden, e.g. when its tab is in the background or the window is minimized.\nBy default, polling pauses while the page is hidden and resumes once it is visible again.\nOutside browsers, the page is never considered hidden.",
+        "default": "false"
+      },
+      {
+        "name": "refreshWhenOffline",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If `true`, polling continues while the browser is offline.\nBy default, polling pauses while `navigator.onLine` is `false` and resumes once the browser is back online.\nWhere the connection state is unknown (e.g. in Node.js), the browser is never considered offline.",
+        "default": "false"
+      },
+      {
+        "name": "rejectCancelled",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If `true`, rejects the request promise when the request is cancelled.",
+        "default": "false"
+      },
+      {
+        "name": "responseType",
+        "optional": true,
+        "type": "\"json\" | \"text\" | \"blob\" | \"arrayBuffer\" | \"formData\" | \"stream\" | undefined",
+        "description": "How the response body is read into `data`, regardless of its `Content-Type` header:\n- `'json'`, `'text'`, `'blob'`, `'arrayBuffer'` or `'formData'` read it with the matching method of the response,\n  e.g. `'blob'` to download files, or `'text'` to get JSON as a string.\n- `'stream'` leaves it unread, so `data` is the body stream, e.g. to process large responses while they arrive.\nA custom `parser` takes precedence over it.",
+        "default": "undefined (parsed according to the Content-Type header)"
+      },
+      {
+        "name": "retry",
+        "optional": true,
+        "type": "RetryConfig<any, any, any, any> | undefined",
+        "description": "Configuration options for retrying failed requests."
+      },
+      {
+        "name": "retryOnMount",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "",
+        "default": "false",
+        "deprecated": "Use \"immediate\" instead for controlling request execution on component mount.\nIf true, automatically retries the request when the handler/component mounts.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "revalidateOnFocus",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "",
+        "deprecated": "Use the \"refetchOnFocus\" property instead for controlling refetch on window focus.\nThis property is provided for compatibility with with SWR."
+      },
+      {
+        "name": "revalidateOnReconnect",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "",
+        "deprecated": "Use the \"refetchOnReconnect\" property instead for controlling refetch on reconnect.\nThis property is provided for compatibility with SWR."
+      },
+      {
+        "name": "select",
+        "optional": true,
+        "type": "(<T = any, R = any>(data: T) => R) | undefined",
+        "description": "Function to transform or select a subset of the response data before it is returned.\nThis is called with the raw response data and should return the transformed data."
+      },
+      {
+        "name": "shouldStopPolling",
+        "optional": true,
+        "type": "PollingFunction<any, any, any, any> | undefined",
+        "description": "Function to determine if polling should stop based on the response."
+      },
+      {
+        "name": "signal",
+        "optional": true,
+        "type": "AbortSignal | undefined",
+        "description": "An `AbortSignal` that aborts the request, like in native `fetch()`.\nAborted requests are not retried, and polling stops once the signal is aborted."
+      },
+      {
+        "name": "skipCache",
+        "optional": true,
+        "type": "CacheSkipFunction<any, DefaultPayload, DefaultParams, DefaultUrlParams> | undefined",
+        "description": "Skip Cache Function\nDetermines whether to set or skip setting caching for a request based on the response.",
+        "default": "(response,config)=>false Bypassing cache is disabled by default. Return true to skip cache"
+      },
+      {
+        "name": "staleTime",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Time in seconds for which the cache entry is considered valid (fresh).\nAfter this time, the entry may be considered stale (expired) and background revalidation is triggered.\nThis is implementing the SWR (stale-while-revalidate) pattern.\n- Set to a number greater than `0` to specify number of seconds during which cached data is considered \"fresh\".\n- Set to `0` to set data as stale immediately (always eligible to refetch).\n- Set to `undefined` to disable SWR pattern (data is never considered stale).",
+        "default": "undefined (disable SWR pattern) or 300 (5 minutes) in libraries like React."
+      },
+      {
+        "name": "strategy",
+        "optional": true,
+        "type": "ErrorHandlingStrategy | undefined",
+        "description": "Custom error handling strategy for the request.\n- `'reject'`: Rejects the promise with an error (default).\n- `'silent'`: Silently handles errors without rejecting.\n- `'defaultResponse'`: Returns a default response in case of an error.\n- `'softFail'`: Returns full response object even in case of error (no try/catch necessary)."
+      },
+      {
+        "name": "suspense",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "",
+        "default": "false",
+        "deprecated": "Use the \"strategy: 'reject'\" property instead for enabling Suspense mode.\nIf true, enables Suspense mode for UI frameworks like React.\nSuspense mode will throw a promise while loading, allowing components to suspend rendering.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "timeout",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "The maximum time (in milliseconds) the request can take before automatically being aborted. 0 seconds disables the timeout.",
+        "default": "30000 (30 seconds)"
+      },
+      {
+        "name": "url",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "The URL of the request. This can be a full URL or a relative path combined with `baseURL`."
+      },
+      {
+        "name": "urlPathParams",
+        "optional": true,
+        "type": "any",
+        "description": "An object representing dynamic URL path parameters.\nFor example, `{ userId: 1 }` would replace `:userId` in the URL with `1`."
+      },
+      {
+        "name": "window",
+        "optional": true,
+        "type": "null | undefined",
+        "description": "Can only be null. Used to disassociate request from any Window."
+      },
+      {
+        "name": "withCredentials",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "Indicates whether credentials (such as cookies) should be included with the request."
+      }
+    ],
+    "CacheOptions": [
+      {
+        "name": "cacheBuster",
+        "optional": true,
+        "type": "CacheBusterFunction<ResponseData, RequestBody, QueryParams, PathParams> | undefined",
+        "description": "Cache Buster Function\nIt is called when a cache entry exists and you want to invalidate or refresh the cache under certain conditions",
+        "default": "(config)=>false Busting cache is disabled by default. Return true to change that"
+      },
+      {
+        "name": "cacheErrors",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If true, error responses (non-2xx) will also be cached.",
+        "default": "false"
+      },
+      {
+        "name": "cacheKey",
+        "optional": true,
+        "type": "string | CacheKeyFunction<ResponseData, RequestBody, QueryParams, PathParams> | null | undefined",
+        "description": "Cache key generator function or string.\nLets you customize how cache entries are identified for requests.\n- You can provide a function that returns a cache key string based on the request config.\n- You can provide a fixed string to use as the cache key.\n- Set to null to use the default cache key generator.",
+        "default": "null (uses the default cache key generator, which considers: method, URL, query params, path params, mode, credentials, cache, redirect, referrer, integrity, headers, and body)"
+      },
+      {
+        "name": "cacheStore",
+        "optional": true,
+        "type": "CacheStore | undefined",
+        "description": "A store that keeps cached responses beyond the in-memory cache, e.g. across page reloads or app restarts.\nIt's an object with `get`, `set` and `delete` methods, which can be synchronous or asynchronous,\nso it can wrap localStorage, IndexedDB, AsyncStorage or any other storage.\n- Successful responses are saved in it whenever they are cached.\n- A request that misses the in-memory cache restores the response from it, if it hasn't expired.\n- Error responses are only cached in memory.",
+        "default": "undefined (in-memory cache only)"
+      },
+      {
+        "name": "cacheTime",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Time in seconds after which the cache entry is removed.\nThis is the time to live (TTL) for the cache entry.\n- Set to `-1` to remove cache as soon as consumer is not using the data (e.g., a component unmounts), it is deleted from cache.\n- Set to `0` to immediately discard of cache. The cache is immediately discarded, forces fetch every time.\n- Set to `undefined` to disable cache (no cache).",
+        "default": "undefined (no cache)"
+      },
+      {
+        "name": "etag",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If `true`, cached responses of GET and HEAD requests are revalidated with their ETag.\nThe request sends it in the `If-None-Match` header, and when the server answers `304 Not Modified`,\nthe cached response is reused instead of being downloaded and parsed again.\nRequests with an `If-None-Match` header of their own are sent as they are.\nCross-origin servers must expose the `ETag` header and allow the `If-None-Match` header for it.",
+        "default": "true (false for requests with a custom `fetcher`, which may not handle 304 responses)"
+      },
+      {
+        "name": "skipCache",
+        "optional": true,
+        "type": "CacheSkipFunction<ResponseData, RequestBody, QueryParams, PathParams> | undefined",
+        "description": "Skip Cache Function\nDetermines whether to set or skip setting caching for a request based on the response.",
+        "default": "(response,config)=>false Bypassing cache is disabled by default. Return true to skip cache"
+      },
+      {
+        "name": "staleTime",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Time in seconds for which the cache entry is considered valid (fresh).\nAfter this time, the entry may be considered stale (expired) and background revalidation is triggered.\nThis is implementing the SWR (stale-while-revalidate) pattern.\n- Set to a number greater than `0` to specify number of seconds during which cached data is considered \"fresh\".\n- Set to `0` to set data as stale immediately (always eligible to refetch).\n- Set to `undefined` to disable SWR pattern (data is never considered stale).",
+        "default": "undefined (disable SWR pattern) or 300 (5 minutes) in libraries like React."
+      }
+    ],
+    "CacheStore": [
+      {
+        "name": "delete",
+        "optional": false,
+        "type": "(key: string) => unknown",
+        "description": "Removes the entry saved under the key."
+      },
+      {
+        "name": "get",
+        "optional": false,
+        "type": "(key: string) => CacheEntry<StoredResponse> | null | undefined | Promise<CacheEntry<StoredResponse> | null | undefined>",
+        "description": "Returns the entry saved under the key, or `null`/`undefined` if there is none."
+      },
+      {
+        "name": "set",
+        "optional": false,
+        "type": "(key: string, entry: CacheEntry<StoredResponse>) => unknown",
+        "description": "Saves the entry under the key."
+      }
+    ],
+    "FetchResponse": [
+      {
+        "name": "arrayBuffer",
+        "optional": false,
+        "type": "() => Promise<ArrayBuffer>",
+        "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/arrayBuffer)"
+      },
+      {
+        "name": "blob",
+        "optional": false,
+        "type": "() => Promise<Blob>",
+        "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/blob)"
+      },
+      {
+        "name": "body",
+        "optional": false,
+        "type": "ReadableStream<Uint8Array<ArrayBuffer>> | null",
+        "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/body)"
+      },
+      {
+        "name": "bodyUsed",
+        "optional": false,
+        "type": "boolean",
+        "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/bodyUsed)"
+      },
+      {
+        "name": "bytes",
+        "optional": false,
+        "type": "() => Promise<Uint8Array<ArrayBuffer>>",
+        "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/bytes)"
+      },
+      {
+        "name": "clone",
+        "optional": false,
+        "type": "() => ExtendedResponse<ResponseData, RequestBody, QueryParams, PathParams>",
+        "description": "Returns a copy of this response. The body was already read into `data`,\nso it can't be cloned like a native Response."
+      },
+      {
+        "name": "config",
+        "optional": false,
+        "type": "RequestConfig<ResponseData, QueryParams, PathParams, RequestBody>",
+        "description": "Request configuration used to make the request."
+      },
+      {
+        "name": "data",
+        "optional": false,
+        "type": "ResponseData extends [unknown] ? any : ResponseData",
+        "description": "Return response data as parsed JSON (default) or the raw response body."
+      },
+      {
+        "name": "error",
+        "optional": false,
+        "type": "ResponseError<ResponseData, RequestBody, QueryParams, PathParams> | null",
+        "description": "Error object if the request failed.\nThis will be `null` if the request was successful."
+      },
+      {
+        "name": "formData",
+        "optional": false,
+        "type": "() => Promise<FormData>",
+        "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/formData)"
+      },
+      {
+        "name": "headers",
+        "optional": false,
+        "type": "HeadersObject & HeadersInit",
+        "description": "Plain headers object containing the response headers."
+      },
+      {
+        "name": "isError",
+        "optional": false,
+        "type": "boolean",
+        "description": "Indicates if the request resulted in an error.\nTrue in cases of: non-2xx status code, network error, request failed, or response parsing error."
+      },
+      {
+        "name": "isFetching",
+        "optional": false,
+        "type": "boolean",
+        "description": "Indicates if the request is currently fetching data.\nThis is true during any request in progress excluding background revalidations."
+      },
+      {
+        "name": "isSuccess",
+        "optional": false,
+        "type": "boolean",
+        "description": "Indicates if the request was successful (2xx status codes).\nThis is true if the response is OK (2xx) and no error was thrown."
+      },
+      {
+        "name": "json",
+        "optional": false,
+        "type": "() => Promise<any>",
+        "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/json)"
+      },
+      {
+        "name": "mutate",
+        "optional": false,
+        "type": "(data: ResponseData extends [unknown] ? any : ResponseData, mutationSettings?: MutationSettings) => Promise<FetchResponse<ResponseData, RequestBody, QueryParams, PathParams> | null>",
+        "description": "Function to mutate the cached data.\nIt updates the cache with new data and optionally triggers revalidation."
+      },
+      {
+        "name": "ok",
+        "optional": false,
+        "type": "boolean",
+        "description": "The **`ok`** read-only property of the Response interface contains a Boolean stating whether the response was successful (status in the range 200-299) or not.\n\n[MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/ok)"
+      },
+      {
+        "name": "redirected",
+        "optional": false,
+        "type": "boolean",
+        "description": "The **`redirected`** read-only property of the Response interface indicates whether or not the response is the result of a request you made which was redirected.\n\n[MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/redirected)"
+      },
+      {
+        "name": "status",
+        "optional": false,
+        "type": "number",
+        "description": "The **`status`** read-only property of the Response interface contains the HTTP status codes of the response.\n\n[MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/status)"
+      },
+      {
+        "name": "statusText",
+        "optional": false,
+        "type": "string",
+        "description": "The **`statusText`** read-only property of the Response interface contains the status message corresponding to the HTTP status code in Response.status.\n\n[MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/statusText)"
+      },
+      {
+        "name": "text",
+        "optional": false,
+        "type": "() => Promise<string>",
+        "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/text)"
+      },
+      {
+        "name": "type",
+        "optional": false,
+        "type": "ResponseType",
+        "description": "The **`type`** read-only property of the Response interface contains the type of the response. The type determines whether scripts are able to access the response body and headers.\n\n[MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/type)"
+      },
+      {
+        "name": "url",
+        "optional": false,
+        "type": "string",
+        "description": "The **`url`** read-only property of the Response interface contains the URL of the response. The value of the url property will be the final URL obtained after any redirects.\n\n[MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/url)"
+      }
+    ],
+    "MutationSettings": [
+      {
+        "name": "refetch",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": ""
+      }
+    ],
+    "RequestConfig": [
+      {
+        "name": "apiUrl",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "Alias for base URL."
+      },
+      {
+        "name": "baseURL",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "The base URL to prepend to the `url` when making the request."
+      },
+      {
+        "name": "body",
+        "optional": true,
+        "type": "BodyPayload<RequestBody> | undefined",
+        "description": "Data to be sent as the request body, extending the native Fetch API's `body` option.\nSupports `BodyInit`, objects, arrays, and strings, with automatic serialization."
+      },
+      {
+        "name": "cache",
+        "optional": true,
+        "type": "RequestCache | undefined",
+        "description": "A string indicating how the request will interact with the browser's cache to set request's cache."
+      },
+      {
+        "name": "cacheBuster",
+        "optional": true,
+        "type": "CacheBusterFunction<any, DefaultPayload, DefaultParams, DefaultUrlParams> | undefined",
+        "description": "Cache Buster Function\nIt is called when a cache entry exists and you want to invalidate or refresh the cache under certain conditions",
+        "default": "(config)=>false Busting cache is disabled by default. Return true to change that"
+      },
+      {
+        "name": "cacheErrors",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If true, error responses (non-2xx) will also be cached.",
+        "default": "false"
+      },
+      {
+        "name": "cacheKey",
+        "optional": true,
+        "type": "string | CacheKeyFunction<any, DefaultPayload, DefaultParams, DefaultUrlParams> | null | undefined",
+        "description": "Cache key generator function or string.\nLets you customize how cache entries are identified for requests.\n- You can provide a function that returns a cache key string based on the request config.\n- You can provide a fixed string to use as the cache key.\n- Set to null to use the default cache key generator.",
+        "default": "null (uses the default cache key generator, which considers: method, URL, query params, path params, mode, credentials, cache, redirect, referrer, integrity, headers, and body)"
+      },
+      {
+        "name": "cacheStore",
+        "optional": true,
+        "type": "CacheStore | undefined",
+        "description": "A store that keeps cached responses beyond the in-memory cache, e.g. across page reloads or app restarts.\nIt's an object with `get`, `set` and `delete` methods, which can be synchronous or asynchronous,\nso it can wrap localStorage, IndexedDB, AsyncStorage or any other storage.\n- Successful responses are saved in it whenever they are cached.\n- A request that misses the in-memory cache restores the response from it, if it hasn't expired.\n- Error responses are only cached in memory.",
+        "default": "undefined (in-memory cache only)"
+      },
+      {
+        "name": "cacheTime",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Time in seconds after which the cache entry is removed.\nThis is the time to live (TTL) for the cache entry.\n- Set to `-1` to remove cache as soon as consumer is not using the data (e.g., a component unmounts), it is deleted from cache.\n- Set to `0` to immediately discard of cache. The cache is immediately discarded, forces fetch every time.\n- Set to `undefined` to disable cache (no cache).",
+        "default": "undefined (no cache)"
+      },
+      {
+        "name": "cancellable",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If true, the ongoing previous requests will be automatically cancelled.",
+        "default": "false"
+      },
+      {
+        "name": "credentials",
+        "optional": true,
+        "type": "RequestCredentials | undefined",
+        "description": "A string indicating whether credentials will be sent with the request always, never, or only when sent to a same-origin URL. Sets request's credentials."
+      },
+      {
+        "name": "data",
+        "optional": true,
+        "type": "BodyPayload<RequestBody> | undefined",
+        "description": "Alias for \"body\""
+      },
+      {
+        "name": "dedupeTime",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Time window, in miliseconds, during which identical requests are deduplicated (treated as single request).",
+        "default": "0 (0 milliseconds means no deduplication)"
+      },
+      {
+        "name": "dedupingInterval",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "",
+        "deprecated": "Use \"dedupeTime\" instead for controlling request deduplication.\nIf set, requests made within this interval (in milliseconds) will be deduplicated.\nThis property is provided for compatibility with SWR."
+      },
+      {
+        "name": "defaultResponse",
+        "optional": true,
+        "type": "any",
+        "description": "A default response to return if the request fails",
+        "default": "undefined"
+      },
+      {
+        "name": "enabled",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "",
+        "deprecated": "Use the \"immediate\" property instead for controlling request execution.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "etag",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If `true`, cached responses of GET and HEAD requests are revalidated with their ETag.\nThe request sends it in the `If-None-Match` header, and when the server answers `304 Not Modified`,\nthe cached response is reused instead of being downloaded and parsed again.\nRequests with an `If-None-Match` header of their own are sent as they are.\nCross-origin servers must expose the `ETag` header and allow the `If-None-Match` header for it.",
+        "default": "true (false for requests with a custom `fetcher`, which may not handle 304 responses)"
+      },
+      {
+        "name": "fallbackData",
+        "optional": true,
+        "type": "any",
+        "description": "",
+        "deprecated": "Use \"defaultResponse\" instead.\nIf set, provides fallback data to use when the request fails or is loading.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "fetcher",
+        "optional": true,
+        "type": "CustomFetcher | null | undefined",
+        "description": "A custom fetcher instance to handle requests instead of the default implementation.\nWhen `null`, the default fetch behavior is used.",
+        "default": "null"
+      },
+      {
+        "name": "flattenResponse",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If `true`, flattens the response object, extracting the data directly instead of keeping it nested."
+      },
+      {
+        "name": "focusThrottleInterval",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "The time (in milliseconds) after a request or its revalidation during which the window regaining focus doesn't revalidate it again.\nIt keeps `refetchOnFocus` from sending requests over and over, e.g. when switching between tabs quickly. 0 revalidates on every focus.",
+        "default": "5000 (5 seconds)"
+      },
+      {
+        "name": "headers",
+        "optional": true,
+        "type": "HeadersInit | undefined",
+        "description": "An object representing the headers to include with the request."
+      },
+      {
+        "name": "immediate",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "Whether to automatically run the request as soon as the handler is created.\n- If `true`, the request is sent immediately (useful for React/Vue hooks).\n- If `false`, you must call a function to trigger the request manually.\nPrimarily used in UI frameworks (e.g., React/Vue hooks); has no effect for direct fetchf() usage.",
+        "default": "true"
+      },
+      {
+        "name": "initialData",
+        "optional": true,
+        "type": "ResponseData | undefined",
+        "description": "Data to use as the response while there's no cached one, e.g. data rendered on the server.\nA request that uses the cache (with `cacheTime` or `staleTime`) caches it as its response instead of being sent,\nso it's fresh for `staleTime` and then revalidated like other cached responses. It isn't transformed by `select`.\n`useFetcher()` shows it right away, also during server-side rendering.",
+        "default": "undefined"
+      },
+      {
+        "name": "integrity",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "A cryptographic hash of the resource to be fetched by request. Sets request's integrity."
+      },
+      {
+        "name": "keepPreviousData",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If true, keeps the previous data while fetching new data.\nUseful for UI frameworks to avoid showing empty/loading states between requests.\nPrimarily used in UI frameworks (e.g., React/Vue hooks); has no effect for direct fetchf() usage.",
+        "default": "false"
+      },
+      {
+        "name": "keepalive",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "A boolean to set request's keepalive."
+      },
+      {
+        "name": "loadingTimeout",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "The time (in milliseconds) after which a pending request is considered slow and `onLoadingSlow` is called.\nKeep it lower than `timeout`, as requests that time out first are never considered slow. 0 disables it.",
+        "default": "3000 (3 seconds, 6 on slow connections)"
+      },
+      {
+        "name": "logger",
+        "optional": true,
+        "type": "FetcherLogger | null | undefined",
+        "description": "A custom logger instance to handle warnings and errors.\nWhen `null`, logging is disabled.",
+        "default": "null (Logging is disabled)"
+      },
+      {
+        "name": "maxPollingAttempts",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Maximum number of polling attempts before stopping.\nSet to < 1 for unlimited attempts.",
+        "default": "0 (unlimited)"
+      },
+      {
+        "name": "method",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "The HTTP method to use for the request (e.g., 'GET', 'POST', etc.).",
+        "default": "GET"
+      },
+      {
+        "name": "mode",
+        "optional": true,
+        "type": "RequestMode | undefined",
+        "description": "A string to indicate whether the request will use CORS, or will be restricted to same-origin URLs. Sets request's mode."
+      },
+      {
+        "name": "onDownloadProgress",
+        "optional": true,
+        "type": "((progress: DownloadProgress) => void) | undefined",
+        "description": "A function called with the download progress while the response body is being received, e.g. to show the progress of file downloads.\nIt's called whenever a part of the body arrives. The total is known when the response has a `Content-Length` header and isn't compressed.\nIt requires streamed responses, which all modern browsers, Node.js, Deno and Bun support, while e.g. React Native doesn't."
+      },
+      {
+        "name": "onError",
+        "optional": true,
+        "type": "ErrorInterceptor<ResponseData, RequestBody, QueryParams, PathParams> | ErrorInterceptor<ResponseData, RequestBody, QueryParams, PathParams>[] | undefined",
+        "description": "A function to handle errors that occur during the request or response processing."
+      },
+      {
+        "name": "onLoadingSlow",
+        "optional": true,
+        "type": "LoadingSlowInterceptor<ResponseData, RequestBody, QueryParams, PathParams> | LoadingSlowInterceptor<ResponseData, RequestBody, QueryParams, PathParams>[] | undefined",
+        "description": "A function or array of functions called once when a request, including its retries, is still pending after `loadingTimeout` milliseconds.\nUseful to let users know that the request takes longer than usual, e.g. by showing a message or offering to cancel it.\nIt isn't called for background revalidations, and errors it throws are ignored so that they can't break the request."
+      },
+      {
+        "name": "onRequest",
+        "optional": true,
+        "type": "RequestInterceptor<ResponseData, RequestBody, QueryParams, PathParams> | RequestInterceptor<ResponseData, RequestBody, QueryParams, PathParams>[] | undefined",
+        "description": "A function or array of functions to intercept the request before it is sent."
+      },
+      {
+        "name": "onResponse",
+        "optional": true,
+        "type": "ResponseInterceptor<ResponseData, RequestBody, QueryParams, PathParams> | ResponseInterceptor<ResponseData, RequestBody, QueryParams, PathParams>[] | undefined",
+        "description": "A function or array of functions to intercept the response before it is resolved."
+      },
+      {
+        "name": "onRetry",
+        "optional": true,
+        "type": "RetryInterceptor<ResponseData, RequestBody, QueryParams, PathParams> | RetryInterceptor<ResponseData, RequestBody, QueryParams, PathParams>[] | undefined",
+        "description": "A function that is called after each failed request attempt, before the retry delay.\nCan be used for logging, side effects, or modifying the response/config before retrying."
+      },
+      {
+        "name": "onSettled",
+        "optional": true,
+        "type": "any",
+        "description": "",
+        "deprecated": "Use \"onResponse\" or \"onError\" instead for handling settled requests.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "onSuccess",
+        "optional": true,
+        "type": "any",
+        "description": "",
+        "deprecated": "Use \"onResponse\" instead for transforming response data.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "onUploadProgress",
+        "optional": true,
+        "type": "((progress: UploadProgress) => void) | undefined",
+        "description": "A function called with the upload progress while the request body is being sent, e.g. to show the progress of file uploads.\nAs browsers don't report the upload progress of fetch(), requests with a body and this function are sent with XMLHttpRequest there,\nwhich doesn't support fetch() specific options like `mode`, `cache`, `redirect` or `keepalive`.\nElsewhere, e.g. in Node.js, the body is streamed with fetch()."
+      },
+      {
+        "name": "params",
+        "optional": true,
+        "type": "QueryParams<QueryParams> | undefined",
+        "description": "Query parameters to include in the request URL."
+      },
+      {
+        "name": "parser",
+        "optional": true,
+        "type": "((response: Response) => Promise<any>) | undefined",
+        "description": "A custom response parser function to handle response data parsing.\nWhen provided, this function is used instead of the default content-type based parsing.\nUseful for handling custom response formats like XML, CSV, or proprietary data formats.",
+        "default": "undefined (uses built-in content-type based parsing)"
+      },
+      {
+        "name": "pollingDelay",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "The time (in milliseconds) to wait before each polling attempt begins. Adds a delay before each poll is started (including the first one).",
+        "default": "0 (no delay)"
+      },
+      {
+        "name": "pollingInterval",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "The time (in milliseconds) between the end of one polling attempt and the start of the next.\nSet 0 to disable polling.",
+        "default": "0 (polling disabled)"
+      },
+      {
+        "name": "priority",
+        "optional": true,
+        "type": "RequestPriority | undefined",
+        "description": ""
+      },
+      {
+        "name": "queryFn",
+        "optional": true,
+        "type": "CustomFetcher | null | undefined",
+        "description": "",
+        "deprecated": "Use the \"fetcher\" property instead for providing a custom fetch function.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "queryKey",
+        "optional": true,
+        "type": "string | null | undefined",
+        "description": "",
+        "deprecated": "Use the \"cacheKey\" property instead for customizing cache identification.\nThis property is provided for compatibility with React Query and SWR."
+      },
+      {
+        "name": "redirect",
+        "optional": true,
+        "type": "RequestRedirect | undefined",
+        "description": "A string indicating whether request follows redirects, results in an error upon encountering a redirect, or returns the redirect (in an opaque fashion). Sets request's redirect."
+      },
+      {
+        "name": "referrer",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "A string whose value is a same-origin URL, \"about:client\", or the empty string, to set request's referrer."
+      },
+      {
+        "name": "referrerPolicy",
+        "optional": true,
+        "type": "ReferrerPolicy | undefined",
+        "description": "A referrer policy to set request's referrerPolicy."
+      },
+      {
+        "name": "refetchInterval",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "",
+        "deprecated": "Use the \"pollingInterval\" property instead for controlling periodic refetching.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "refetchOnFocus",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If true, automatically revalidates the request when the window regains focus.\nIn browsers, listens for the 'focus' window event.\nCustom providers can be registered via `setEventProvider('focus', provider)`.",
+        "default": "false"
+      },
+      {
+        "name": "refetchOnReconnect",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If true, automatically revalidates the request when network connectivity is restored.\nIn browsers, listens for the 'online' window event.\nOtherwise, requires a custom event provider via `setEventProvider('online', provider)`.",
+        "default": "false"
+      },
+      {
+        "name": "refetchOnWindowFocus",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "",
+        "deprecated": "Use the \"refetchOnFocus\" property instead for controlling refetch on window focus.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "refreshInterval",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "",
+        "deprecated": "Use \"pollingInterval\" instead for periodic refresh of the request.\nIf set, enables periodic refresh of the request at the specified interval (in milliseconds).\nUseful for polling or auto-refresh scenarios.\nThis property is provided for compatibility with SWR."
+      },
+      {
+        "name": "refreshIntervalEnabled",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "",
+        "deprecated": "Use \"pollingInterval\" instead for enabling periodic refresh.\nIf true, enables periodic refresh of the request.\nThis property is provided for compatibility with SWR."
+      },
+      {
+        "name": "refreshWhenHidden",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If `true`, polling continues while the page is hidden, e.g. when its tab is in the background or the window is minimized.\nBy default, polling pauses while the page is hidden and resumes once it is visible again.\nOutside browsers, the page is never considered hidden.",
+        "default": "false"
+      },
+      {
+        "name": "refreshWhenOffline",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If `true`, polling continues while the browser is offline.\nBy default, polling pauses while `navigator.onLine` is `false` and resumes once the browser is back online.\nWhere the connection state is unknown (e.g. in Node.js), the browser is never considered offline.",
+        "default": "false"
+      },
+      {
+        "name": "rejectCancelled",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "If `true`, rejects the request promise when the request is cancelled.",
+        "default": "false"
+      },
+      {
+        "name": "responseType",
+        "optional": true,
+        "type": "\"json\" | \"text\" | \"blob\" | \"arrayBuffer\" | \"formData\" | \"stream\" | undefined",
+        "description": "How the response body is read into `data`, regardless of its `Content-Type` header:\n- `'json'`, `'text'`, `'blob'`, `'arrayBuffer'` or `'formData'` read it with the matching method of the response,\n  e.g. `'blob'` to download files, or `'text'` to get JSON as a string.\n- `'stream'` leaves it unread, so `data` is the body stream, e.g. to process large responses while they arrive.\nA custom `parser` takes precedence over it.",
+        "default": "undefined (parsed according to the Content-Type header)"
+      },
+      {
+        "name": "retry",
+        "optional": true,
+        "type": "RetryConfig<ResponseData, RequestBody, QueryParams, PathParams> | undefined",
+        "description": "Configuration options for retrying failed requests."
+      },
+      {
+        "name": "retryOnMount",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "",
+        "default": "false",
+        "deprecated": "Use \"immediate\" instead for controlling request execution on component mount.\nIf true, automatically retries the request when the handler/component mounts.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "revalidateOnFocus",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "",
+        "deprecated": "Use the \"refetchOnFocus\" property instead for controlling refetch on window focus.\nThis property is provided for compatibility with with SWR."
+      },
+      {
+        "name": "revalidateOnReconnect",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "",
+        "deprecated": "Use the \"refetchOnReconnect\" property instead for controlling refetch on reconnect.\nThis property is provided for compatibility with SWR."
+      },
+      {
+        "name": "select",
+        "optional": true,
+        "type": "(<T = ResponseData, R = any>(data: T) => R) | undefined",
+        "description": "Function to transform or select a subset of the response data before it is returned.\nThis is called with the raw response data and should return the transformed data."
+      },
+      {
+        "name": "shouldStopPolling",
+        "optional": true,
+        "type": "PollingFunction<ResponseData, RequestBody, QueryParams, PathParams> | undefined",
+        "description": "Function to determine if polling should stop based on the response."
+      },
+      {
+        "name": "signal",
+        "optional": true,
+        "type": "AbortSignal | undefined",
+        "description": "An `AbortSignal` that aborts the request, like in native `fetch()`.\nAborted requests are not retried, and polling stops once the signal is aborted."
+      },
+      {
+        "name": "skipCache",
+        "optional": true,
+        "type": "CacheSkipFunction<any, DefaultPayload, DefaultParams, DefaultUrlParams> | undefined",
+        "description": "Skip Cache Function\nDetermines whether to set or skip setting caching for a request based on the response.",
+        "default": "(response,config)=>false Bypassing cache is disabled by default. Return true to skip cache"
+      },
+      {
+        "name": "staleTime",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Time in seconds for which the cache entry is considered valid (fresh).\nAfter this time, the entry may be considered stale (expired) and background revalidation is triggered.\nThis is implementing the SWR (stale-while-revalidate) pattern.\n- Set to a number greater than `0` to specify number of seconds during which cached data is considered \"fresh\".\n- Set to `0` to set data as stale immediately (always eligible to refetch).\n- Set to `undefined` to disable SWR pattern (data is never considered stale).",
+        "default": "undefined (disable SWR pattern) or 300 (5 minutes) in libraries like React."
+      },
+      {
+        "name": "strategy",
+        "optional": true,
+        "type": "ErrorHandlingStrategy | undefined",
+        "description": "Custom error handling strategy for the request.\n- `'reject'`: Rejects the promise with an error (default).\n- `'silent'`: Silently handles errors without rejecting.\n- `'defaultResponse'`: Returns a default response in case of an error.\n- `'softFail'`: Returns full response object even in case of error (no try/catch necessary)."
+      },
+      {
+        "name": "suspense",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "",
+        "default": "false",
+        "deprecated": "Use the \"strategy: 'reject'\" property instead for enabling Suspense mode.\nIf true, enables Suspense mode for UI frameworks like React.\nSuspense mode will throw a promise while loading, allowing components to suspend rendering.\nThis property is provided for compatibility with React Query."
+      },
+      {
+        "name": "timeout",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "The maximum time (in milliseconds) the request can take before automatically being aborted. 0 seconds disables the timeout.",
+        "default": "30000 (30 seconds)"
+      },
+      {
+        "name": "url",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "The URL of the request. This can be a full URL or a relative path combined with `baseURL`."
+      },
+      {
+        "name": "urlPathParams",
+        "optional": true,
+        "type": "UrlPathParams<PathParams> | undefined",
+        "description": "An object representing dynamic URL path parameters.\nFor example, `{ userId: 1 }` would replace `:userId` in the URL with `1`."
+      },
+      {
+        "name": "window",
+        "optional": true,
+        "type": "null | undefined",
+        "description": "Can only be null. Used to disassociate request from any Window."
+      },
+      {
+        "name": "withCredentials",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "Indicates whether credentials (such as cookies) should be included with the request."
+      }
+    ],
+    "RetryConfig": [
+      {
+        "name": "backoff",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Exponential backoff.",
+        "default": "1.5"
+      },
+      {
+        "name": "delay",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Delay between retries in milliseconds.",
+        "default": "1000"
+      },
+      {
+        "name": "jitter",
+        "optional": true,
+        "type": "boolean | ((delay: number) => number) | undefined",
+        "description": "Randomizes the delays between retries, so that clients that failed at the same time, e.g. during an outage, don't retry all at once.\n- `true` makes each delay a random time between 0 and the delay computed from `delay`, `backoff` and `maxDelay` (\"full jitter\").\n- A function is called with the computed delay, and returns the delay to use.\nDelays that the server asks for with `Retry-After` are kept as they are.",
+        "default": "false"
+      },
+      {
+        "name": "maxDelay",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Maximum delay between retries in milliseconds.",
+        "default": "30000"
+      },
+      {
+        "name": "methods",
+        "optional": true,
+        "type": "string[] | undefined",
+        "description": "The request methods that are retried on the statuses in `retryOn`.\nOnly idempotent methods are retried by default, as repeating e.g. a POST request could create a resource twice.\n`shouldRetry` can retry requests of any method.",
+        "default": "['GET', 'HEAD', 'PUT', 'DELETE', 'OPTIONS', 'TRACE']"
+      },
+      {
+        "name": "resetTimeout",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": "Reset timeout when retrying requests",
+        "default": "true"
+      },
+      {
+        "name": "retries",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Maximum number of retry attempts.",
+        "default": "0"
+      },
+      {
+        "name": "retryOn",
+        "optional": true,
+        "type": "number[] | undefined",
+        "description": "Retry only on specific status codes.",
+        "default": "[\n408, // Request Timeout\n409, // Conflict\n425, // Too Early\n429, // Too Many Requests\n500, // Internal Server Error\n502, // Bad Gateway\n503, // Service Unavailable\n504, // Gateway Timeout\n]"
+      },
+      {
+        "name": "shouldRetry",
+        "optional": true,
+        "type": "RetryFunction<ResponseData, RequestBody, QueryParams, PathParams> | undefined",
+        "description": "A function that determines whether a failed or successful request should be retried, based on the response and the current attempt number.\nReturn `true` to retry, or `false` to stop retrying."
+      }
+    ],
+    "UseFetcherResult": [
+      {
+        "name": "config",
+        "optional": false,
+        "type": "RequestConfig<ResponseData, QueryParams, PathParams, RequestBody> | undefined",
+        "description": "The configuration object used for this fetcher instance.\nThis contains the settings and options passed to the hook."
+      },
+      {
+        "name": "data",
+        "optional": false,
+        "type": "(ResponseData extends [unknown] ? any : ResponseData) | null",
+        "description": "The fetched data, or null if not yet available.\nThis will be null if the request is in progress or if no data has been fetched yet."
+      },
+      {
+        "name": "error",
+        "optional": false,
+        "type": "ResponseError<ResponseData, RequestBody, QueryParams, PathParams> | null",
+        "description": "The error encountered during the fetch operation, if any.\nIf the request was successful, this will be null."
+      },
+      {
+        "name": "headers",
+        "optional": false,
+        "type": "(HeadersObject & HeadersInit) | undefined",
+        "description": "The HTTP headers returned with the response, or undefined if not available."
+      },
+      {
+        "name": "isError",
+        "optional": false,
+        "type": "boolean",
+        "description": "Indicates if the request resulted in an error."
+      },
+      {
+        "name": "isFetching",
+        "optional": false,
+        "type": "boolean",
+        "description": "This is an alias for `isLoading`.\nIndicates if the request is currently loading data."
+      },
+      {
+        "name": "isFirstFetch",
+        "optional": false,
+        "type": "boolean",
+        "description": "Indicates if this is the first fetching attempt for the request since the hook was mounted.\nUseful for showing loading indicators before any data is fetched."
+      },
+      {
+        "name": "isLoading",
+        "optional": false,
+        "type": "boolean",
+        "description": "Indicates if the request is currently loading data."
+      },
+      {
+        "name": "isRefetching",
+        "optional": false,
+        "type": "boolean",
+        "description": "Indicates if the request is currently refetching data.\nThis is true when a fetch is in progress and there is already data displayed (i.e., not the initial load).\nUseful for showing a subtle loading indicator when updating existing data."
+      },
+      {
+        "name": "isSuccess",
+        "optional": false,
+        "type": "boolean",
+        "description": "Indicates if the request was successful (2xx status codes)."
+      },
+      {
+        "name": "mutate",
+        "optional": false,
+        "type": "(data: FetchResponse<ResponseData, RequestBody, QueryParams, PathParams>[\"data\"], mutationSettings?: MutationSettings) => Promise<FetchResponse<ResponseData, RequestBody, QueryParams, PathParams> | null>",
+        "description": "Function to mutate the cached data.\nIt updates the cache with new data and optionally triggers revalidation."
+      },
+      {
+        "name": "refetch",
+        "optional": false,
+        "type": "RefetchFunction<ResponseData, RequestBody, QueryParams, PathParams>",
+        "description": "Function to refetch the data from the server.\nThis will trigger a new fetch operation and update the cache with the latest data."
+      }
+    ]
+  }
+}
