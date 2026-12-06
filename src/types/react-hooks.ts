@@ -101,7 +101,7 @@ export interface UseFetcherResult<
    *
    * @param {ResponseData} data - The new data to set in the cache.
    * @param {MutationSettings} [mutationSettings] - Optional settings for the mutation.
-   *   - `revalidate`: If true, it will trigger a revalidation after mutating the cache.
+   *   - `refetch`: If true, it will trigger a revalidation after mutating the cache.
    * @returns {Promise<FetchResponse<ResponseData, RequestBody, QueryParams, PathParams> | null>} The updated response or null if no cache key is set.
    */
   mutate: (

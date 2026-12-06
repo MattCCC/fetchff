@@ -314,7 +314,7 @@ Programmatically update cached data without making a network request. Useful for
 - `key` (string): The cache key to update
 - `newData` (any): The new data to store in cache
 - `settings` (object, optional): Configuration options
-  - `revalidate` (boolean): Whether to trigger background revalidation after update
+  - `refetch` (boolean): Whether to trigger background revalidation after update
 
 ```typescript
 import { mutate } from 'fetchff';
@@ -324,7 +324,7 @@ await mutate('/api/users', newUserData);
 
 // Update with options
 await mutate('/api/users', updatedData, {
-  revalidate: true, // Trigger background revalidation
+  refetch: true, // Trigger background revalidation
 });
 ```
 
@@ -350,7 +350,7 @@ if (cachedResponse) {
 
 ##### `setCache(key, response, ttl, staleTime)`
 
-Directly set cache data for a specific key. Unlike `mutate()`, this doesn't trigger revalidation by default. This is a low level function to directly set cache data based on particular key. If unsure, use the `mutate()` with `revalidate: false` instead.
+Directly set cache data for a specific key. Unlike `mutate()`, this doesn't trigger revalidation by default. This is a low level function to directly set cache data based on particular key. If unsure, use the `mutate()` with `refetch: false` instead.
 
 **Parameters:**
 
@@ -2099,7 +2099,7 @@ Error responses are read the same way, and a body that can't be read as requeste
 
 ### `onResponse` Interceptor
 
-You can use the `onResponse` interceptor to customize how the response is handled before it reaches your application. This interceptor gives you access to the raw `Response` object, allowing you to transform the data or modify the response behavior based on your needs.
+You can use the `onResponse` interceptor to customize how the response is handled before it reaches your application. This interceptor gives you access to the parsed fetchff response object, allowing you to transform the data or modify the response behavior based on your needs.
 
 </details>
 
@@ -2585,33 +2585,35 @@ if (error) {
 
 The `fetchff` package provides comprehensive TypeScript typings to enhance development experience and ensure type safety. Below are details on the available, exportable types for both `createApiFetcher()` and `fetchf()`.
 
-### Typings for `fetchf<RequestType>()`
+### Typings for `fetchf<ResponseData>()`
 
-The `fetchf()` function includes types that help configure and manage network requests effectively:
+The first generic is the parsed response data, followed by the request body,
+query parameters, and URL path parameters:
 
 ```typescript
-interface AddBookRequest {
-  response: AddBookResponseData;
-  params: AddBookQueryParams;
-  urlPathParams: AddBookPathParams;
-  body: AddBookRequestBody;
-}
+import { fetchf } from 'fetchff';
 
-// You could also use: fetchf<Req<AddBookResponseData>> as a shorthand so not to create additional request interface
-const { data: book } = await fetchf<AddBookRequest>('/api/add-book', {
+interface Book { id: number; title: string }
+interface NewBook { title: string }
+
+const { data: book } = await fetchf<Book, NewBook>('/api/books', {
   method: 'POST',
+  body: { title: 'Dune' },
 });
-// Your book is of type AddBookResponseData
+// book is typed as Book.
 ```
 
-- **`Req<ResponseData, RequestBody, QueryParams, UrlPathParams>`**: Represents a shorter 4-generics version of request object type for endpoints, allowing you to compose the shape of the request payload, query parameters, and path parameters for each request using a couple inline generics e.g. `fetchf<ResponseData, RequestBody, QueryParams, UrlPathParams>()`. While there is no plan for deprecation, this is for compatibility with older versions only. Aim to use the new method with single generic presented above instead. We don't use overload here to keep it all fast and snappy.
-- **`RequestConfig`**: Main configuration options for the `fetchf()` function, including request settings, interceptors, and retry configurations.
-- **`RetryConfig`**: Configuration options for retry mechanisms, including the number of retries, delay between retries, and backoff strategies.
-- **`CacheConfig`**: Configuration options for caching, including cache time, custom cache keys, and cache invalidation rules.
-- **`PollingConfig`**: Configuration options for polling, including polling intervals and conditions to stop polling.
-- **`ErrorStrategy`**: Defines strategies for handling errors, such as rejection, soft fail, default response, and silent modes.
+- **`Req<ResponseData, RequestBody, QueryParams, UrlPathParams>`** describes the
+  object-shaped generic used by `Endpoint` and repository methods. Direct
+  `fetchf` calls use the response type itself as their first generic.
+- **`RequestConfig<ResponseData, QueryParams, PathParams, RequestBody>`** describes
+  request options; its generic order differs from `fetchf`.
+- **`RetryConfig`** describes retry configuration.
+- **`CacheOptions`** describes caching configuration. Polling options are part of
+  `RequestConfig`.
+- **`ErrorHandlingStrategy`** is the union of supported error strategies.
 
-For a complete list of types and their definitions, refer to the [request-handler.ts](https://github.com/MattCCC/fetchff/blob/master/src/types/request-handler.ts) file.
+See packaged `dist/index.d.ts` for all exported types and exact signatures.
 
 ### Typings for `createApiFetcher()`
 
@@ -2832,7 +2834,7 @@ The `useFetcher(url, config)` hook returns an object with the following properti
   Error object if the request failed, otherwise `null`.
 - `isLoading: boolean` (alias: `isFetching`)  
   It is true when currently fetching (fetch is in progress) excluding background revalidations. The background revalidations simply update data.
-- `isFirstLoad: boolean`  
+- `isFirstFetch: boolean`
   It is true when data is fetched for the first time, and there is no data available yet.
 - `isRefetching: boolean`  
   It is true when a subsequent fetch is in progress (not during initial load).
@@ -2850,7 +2852,7 @@ The `useFetcher(url, config)` hook returns an object with the following properti
   - The `forceRefresh` is `true` by default - it will bypass cache and force new request and cache refresh.
   - The `config` helps to modify the request on-fly (e.g. add `body` to POST requests etc.). This is very useful for high performance dynamic updates without triggering re-renders on frontend.
 - `mutate: (data: ResponseData, settings: MutationSettings) => Promise<FetchResponse<ResponseData, RequestBody, QueryParams, PathParams> | null>`  
-  Function to update cached data directly, by passing new data. The `settings` object contains currently `revalidate` (boolean) property. If set to `true`, a new request will be made after cache and component data are updated.
+  Function to update cached data directly, by passing new data. The `settings` object contains currently `refetch` (boolean) property. If set to `true`, a new request will be made after cache and component data are updated.
 
 ### Configuration Options
 
@@ -3872,7 +3874,7 @@ const updateUserProfile = async (userId: string, updates: any) => {
     });
 
     // Update cache with real response
-    await mutate(`/api/users/${userId}`, response.data, { revalidate: true });
+    await mutate(`/api/users/${userId}`, response.data, { refetch: true });
 
     return response;
   } catch (error) {
