@@ -23,6 +23,7 @@ module.exports = {
   ],
   moduleNameMapper: {
     '^fetchff$': '<rootDir>/src/index.ts',
+    '^fetchff/react$': '<rootDir>/src/react/index.ts',
     '^fetchff/(.*)$': '<rootDir>/src/$1.ts',
   },
 };

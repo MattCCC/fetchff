@@ -14,7 +14,7 @@ const api = createApiFetcher({
   },
 });
 
-async function main() {
+export async function main() {
   // Basic GET request with path param
   const { data: user } = await api.getUser({ urlPathParams: { id: 2 } });
   console.log('User:', user);
@@ -24,4 +24,4 @@ async function main() {
   console.log('Books:', books);
 }
 
-main();
+// Invoke main() from your application.

@@ -13,7 +13,10 @@ interface PostData {
   content: string;
 }
 
-async function fetchUserAndCreatePost(userId: number, postData: PostData) {
+export async function fetchUserAndCreatePost(
+  userId: number,
+  postData: PostData,
+) {
   // Fetch user data
   const { data: userData } = await api.getUser({ params: { userId } });
 
@@ -26,7 +29,4 @@ async function fetchUserAndCreatePost(userId: number, postData: PostData) {
   });
 }
 
-// Example usage
-fetchUserAndCreatePost(1, { title: 'New Post', content: 'This is a new post.' })
-  .then((response) => console.log('Post created:', response))
-  .catch((error) => console.error('Error:', error));
+// Invoke fetchUserAndCreatePost(userId, postData) from your application.
