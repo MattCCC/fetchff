@@ -28,8 +28,15 @@
     "./react": {
       "types": "./dist/react/index.d.ts",
       "import": "./dist/react/index.mjs",
-      "require": "./dist/react/index.cjs"
-    }
+      "require": "./dist/react/index.js"
+    },
+    "./package.json": "./package.json",
+    "./llms.txt": "./llms.txt",
+    "./llms-full.txt": "./llms-full.txt",
+    "./docs/llms.txt": "./docs/llms.txt",
+    "./docs/llms-full.txt": "./docs/llms-full.txt",
+    "./docs/api-reference.json": "./docs/api-reference.json",
+    "./skills/fetchff/SKILL.md": "./skills/fetchff/SKILL.md"
   },
   "keywords": [
     "fetch",
@@ -63,12 +70,15 @@
     "test": "jest --forceExit --coverage --detectOpenHandles",
     "lint": "eslint src/**/*.ts test/**/*.spec.ts docs/examples/*.ts scripts/*.mjs",
     "release": "npm version patch && git push --tags",
-    "prepublishOnly": "npm run build",
+    "version": "npm run docs:generate && git add llms.txt llms-full.txt docs/llms.txt docs/llms-full.txt docs/api-reference.json",
+    "prepublishOnly": "npm run lint && npm run type-check && npm test -- --ci --maxWorkers=2 && npm run docs:check && npm run test:package",
     "size": "size-limit",
     "analyze": "size-limit --why",
-    "test:examples": "jest --runInBand --coverage=false --testPathPatterns=test/docs",
     "docs:generate": "npm run build && node scripts/generate-agent-docs.mjs",
-    "docs:check": "npm run build && node scripts/generate-agent-docs.mjs --check"
+    "docs:check": "npm run build && node scripts/generate-agent-docs.mjs --check",
+    "test:examples": "jest --runInBand --coverage=false --testPathPatterns=test/docs",
+    "test:package": "node scripts/check-package.mjs",
+    "prepack": "npm run docs:generate && npm run type-check && npm run test:examples"
   },
   "prettier": {
     "printWidth": 80,
@@ -125,5 +135,20 @@
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "4.63.5"
   },
-  "description": "AI-agent-friendly HTTP client with no core runtime dependencies, typed API repositories, retries, caching, and React hooks."
+  "description": "AI-agent-friendly HTTP client with no core runtime dependencies, typed API repositories, retries, caching, and React hooks.",
+  "files": [
+    "dist",
+    "README.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "FUNDING.md",
+    "AGENTS.md",
+    "llms.txt",
+    "llms-full.txt",
+    "docs/llms.txt",
+    "docs/llms-full.txt",
+    "docs/api-reference.json",
+    "docs/examples/*.ts",
+    "skills/fetchff/SKILL.md"
+  ]
 }

@@ -1,5 +1,5 @@
 name: CI
-on: [push]
+on: [push, pull_request]
 jobs:
   build:
     name: Build, lint, and test on Node ${{ matrix.node }} and ${{ matrix.os }}
@@ -28,5 +28,8 @@ jobs:
       - name: Test
         run: npm test -- --ci --coverage --maxWorkers=2
 
-      - name: Build
-        run: npm run build
+      - name: Build and verify agent documentation
+        run: npm run docs:check
+
+      - name: Verify npm package
+        run: npm run test:package

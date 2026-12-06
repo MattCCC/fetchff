@@ -60,8 +60,11 @@ jobs:
             - name: Test
               run: npm test -- --ci --maxWorkers=2
 
-            - name: Build
-              run: npm run build
+            - name: Build and verify agent documentation
+              run: npm run docs:check
+
+            - name: Verify npm package
+              run: npm run test:package
 
             - name: Publish to npm
               run: npm publish --provenance --access public
