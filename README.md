@@ -103,7 +103,8 @@ agents can read the API locally without a documentation service or network acces
 
 - [llms.txt](./llms.txt): concise documentation index, also available at `docs/llms.txt`.
 - [llms-full.txt](./docs/llms-full.txt): the README, complete TypeScript declarations,
-  integration skill, and examples in one generated text file.
+  integration skill, and examples in one generated text file. The root
+  `llms-full.txt` points here so the package carries one full copy.
 - [API reference](./docs/api-reference.json): machine-readable public exports and
   expanded configuration properties, with documented defaults and deprecations.
 - [fetchff skill](./skills/fetchff/SKILL.md): integration guidance for agents using

@@ -228,7 +228,7 @@ ${examples.map((path) => `### ${path}\n\n\`\`\`typescript\n${sources[path].trim(
 `;
 const outputs = {
   'llms.txt': index(''),
-  'llms-full.txt': full.replace(/[\t ]+$/gm, ''),
+  'llms-full.txt': `# fetchff ${pkg.version}: complete reference\n\nRead [docs/llms-full.txt](docs/llms-full.txt) for the complete, flattened reference shipped with this version.\n\nThis pointer keeps the full reference in one place to reduce npm package size.\n`,
   'docs/llms.txt': index('../'),
   'docs/llms-full.txt': full.replace(/[\t ]+$/gm, ''),
   'docs/api-reference.json': `${JSON.stringify(manifest, null, 2)}\n`,

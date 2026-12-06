@@ -100,6 +100,10 @@ declarations. Examples export functions so importing one never sends a request.
 `npm version` regenerates and stages only the five generated documentation files
 for inclusion in npm's version commit, so release tags carry matching references.
 The package file allowlist keeps contributor tooling out of consumer installations.
+It lists runtime entrypoints and their declarations explicitly, excluding source
+maps and duplicate declarations. The root `llms-full.txt` points to the one full
+reference in `docs/`. Package checks enforce limits of 225 kB compressed and
+900 kB unpacked and reject runtime or optional consumer dependencies.
 
 ## Code of Conduct
 

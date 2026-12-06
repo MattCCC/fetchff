@@ -3,13 +3,12 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import {
   mkdtemp,
-  mkdir,
   readFile,
   readdir,
   realpath,
-  rename,
   rm,
   symlink,
+  writeFile,
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -55,21 +54,54 @@ try {
     ![...files].some((file) => /^(src|test|scripts|node_modules)\//.test(file)),
     'Development files leaked into the package',
   );
+  assert(
+    ![...files].some((file) => file.endsWith('.map')),
+    'Source maps must stay out of the npm package',
+  );
+  assert(
+    !files.has('dist/react/index.d.mts'),
+    'Only the React declaration file used by package exports should ship',
+  );
+  assert(
+    pack.size <= 225_000,
+    `Compressed npm package exceeds 225 kB: ${pack.size} bytes`,
+  );
+  assert(
+    pack.unpackedSize <= 900_000,
+    `Unpacked npm package exceeds 900 kB: ${pack.unpackedSize} bytes`,
+  );
   const exampleNames = (await readdir(join(root, 'docs/examples'))).filter(
     (name) => name.endsWith('.ts'),
   );
   for (const name of exampleNames)
     assert(files.has(`docs/examples/${name}`), `Missing example: ${name}`);
 
-  await mkdir(join(temp, 'node_modules'));
-  execFileSync('tar', [
-    '-xzf',
-    join(temp, pack.filename),
-    '-C',
-    join(temp, 'node_modules'),
-  ]);
+  await writeFile(join(temp, 'package.json'), '{"private":true}\n');
+  execFileSync(
+    'npm',
+    [
+      'install',
+      join(temp, pack.filename),
+      '--prefix',
+      temp,
+      '--ignore-scripts',
+      '--omit=dev',
+      '--offline',
+      '--no-audit',
+      '--no-fund',
+      '--cache',
+      join(temp, 'npm-cache'),
+    ],
+    { cwd: temp, stdio: 'pipe' },
+  );
+  assert.deepEqual(
+    (await readdir(join(temp, 'node_modules'))).filter(
+      (name) => !name.startsWith('.'),
+    ),
+    ['fetchff'],
+    'Installing fetchff must not install additional packages',
+  );
   const installed = join(temp, 'node_modules/fetchff');
-  await rename(join(temp, 'node_modules/package'), installed);
   const resolvedInstalled = await realpath(installed);
   // React remains optional for core consumers; this fixture supplies the app's React.
   await symlink(
@@ -82,10 +114,28 @@ try {
   const api = JSON.parse(await read('docs/api-reference.json'));
   assert.equal(api.version, pkg.version);
   assert.equal(api.package, pkg.name);
-  assert.equal(await read('llms-full.txt'), await read('docs/llms-full.txt'));
+  assert.equal(
+    Object.keys(pkg.dependencies || {}).length,
+    0,
+    'Core must have no runtime dependencies',
+  );
+  assert.equal(
+    Object.keys(pkg.optionalDependencies || {}).length,
+    0,
+    'Build tools must not become optional consumer dependencies',
+  );
+  assert(
+    (await read('llms-full.txt')).length < 1000,
+    'The root full-reference file should remain a small pointer',
+  );
 
   // Check offline navigation from both discovery locations and from the skill.
-  for (const file of ['llms.txt', 'docs/llms.txt', 'skills/fetchff/SKILL.md']) {
+  for (const file of [
+    'llms.txt',
+    'llms-full.txt',
+    'docs/llms.txt',
+    'skills/fetchff/SKILL.md',
+  ]) {
     const text = await read(file);
     for (const [, target] of text.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
       assert(
@@ -192,7 +242,7 @@ try {
     'Ada',
   );
   console.log(
-    `Verified ${pkg.name}@${pkg.version}: ${files.size} packaged files, offline documentation links, public exports, and ${exampleNames.length} compiled examples.`,
+    `Verified ${pkg.name}@${pkg.version}: ${files.size} packaged files, ${pack.size} bytes compressed / ${pack.unpackedSize} bytes unpacked, offline documentation links, public exports, and ${exampleNames.length} compiled examples.`,
   );
 } finally {
   globalThis.fetch = originalFetch;
