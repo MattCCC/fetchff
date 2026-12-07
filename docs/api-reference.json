@@ -6,7 +6,7 @@
   "sources": {
     "README.md": "d693d5683eb2da28f32cf86d92fd36391e400acf60cc11913d04dcf996999d36",
     "skills/fetchff/SKILL.md": "20deea90b3baf455ac29b72c788b2d065ab54c69aefac07c126e400e9307042f",
-    "dist/index.d.ts": "edff5779bf55b5cad3d5ea86123aec2e28994eb1d3375a254592fcd9b8d21cde",
+    "dist/index.d.ts": "66591d33c2a38c8cf2fba9e279ff6e838fc1960eeb032bfd45838f55c3bfbdb0",
     "dist/react/index.d.ts": "5776e433b931b958db6316b25be7edb1a1223e803077466bc182ff4c80aa505c",
     "docs/examples/example-agent-recipes.ts": "ca236767fa6b40ab3003793fe5f26559afc97599c4326795bf97ae4c6429ac97",
     "docs/examples/example-basic.ts": "02da27f7cf95d49039edb840006ee97e942feb86d6bbfedf37651ef6dca88f31",
