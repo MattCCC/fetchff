@@ -189,8 +189,8 @@ function flattenMarkdown(markdown) {
       }
       if (fence) return line;
       return line
-        .replace(/<summary>.*?<\/summary>/g, '')
-        .replace(/<\/?(?:details|div|p|span|h4|img|br|b|i|code)\b[^>]*>/g, '')
+        .replace(/<summary\b[^>]*>[\s\S]*?<\/summary>/g, '')
+        .replace(/<\/?[a-zA-Z][^>]*>/g, '')
         .replace(/!\[[^\]]*\]\([^)]*\)/g, '');
     })
     .join('\n')
