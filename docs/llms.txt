@@ -1,0 +1,35 @@
+# fetchff
+
+> AI-agent-friendly HTTP client built on native fetch, with no core runtime dependencies. Typed requests, API repositories, retries, caching, interceptors, and optional React hooks.
+
+Documentation for **fetchff 4.3.0**, generated from this package's README, declaration bundles, integration skill, and examples. Prefer these installed files over documentation for another version. Cache durations use seconds; timeouts, retry delays, deduplication, and polling use milliseconds. Read parsed responses from `response.data`.
+
+## Start here
+
+- [Integration skill](../skills/fetchff/SKILL.md): Choosing APIs, configuration rules, and common mistakes.
+- [Complete reference](../docs/llms-full.txt): Flattened README, full TypeScript declarations, skill, and examples.
+- [Machine-readable API](../docs/api-reference.json): Version, public exports, expanded configuration types, JSDoc defaults, and deprecations.
+- [README](../README.md): Feature explanations and human documentation.
+
+## Examples
+
+- [example-agent-recipes.ts](../docs/examples/example-agent-recipes.ts): Type-checked and exercised by the documentation tests.
+- [example-basic.ts](../docs/examples/example-basic.ts): Type-checked and exercised by the documentation tests.
+- [example-custom-headers.ts](../docs/examples/example-custom-headers.ts): Type-checked and exercised by the documentation tests.
+- [example-error-strategy-defaultResponse.ts](../docs/examples/example-error-strategy-defaultResponse.ts): Type-checked and exercised by the documentation tests.
+- [example-error-strategy-reject.ts](../docs/examples/example-error-strategy-reject.ts): Type-checked and exercised by the documentation tests.
+- [example-error-strategy-silent.ts](../docs/examples/example-error-strategy-silent.ts): Type-checked and exercised by the documentation tests.
+- [example-error-strategy-softFail.ts](../docs/examples/example-error-strategy-softFail.ts): Type-checked and exercised by the documentation tests.
+- [example-react.ts](../docs/examples/example-react.ts): Type-checked and exercised by the documentation tests.
+- [example-request-chaining.ts](../docs/examples/example-request-chaining.ts): Type-checked and exercised by the documentation tests.
+- [example-typescript.ts](../docs/examples/example-typescript.ts): Type-checked and exercised by the documentation tests.
+
+## Type declarations
+
+- [Core declarations](../dist/index.d.ts): All public core types and signatures.
+- [React declarations](../dist/react/index.d.ts): The `useFetcher` hook.
+
+## Contributing
+
+- [Agent contributor instructions](../AGENTS.md): Source layout, validation, and generation workflow.
+- [Contributing guide](../CONTRIBUTING.md): Development and contribution process.

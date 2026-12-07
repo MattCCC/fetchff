@@ -95,6 +95,43 @@ To address these challenges, the `fetchf()` provides several enhancements:
 - **Native `fetch()` Support**: Utilizes the built-in `fetch()` API, providing a modern and native solution for making HTTP requests.
 - **Custom Interceptors**: Includes `onRequest`, `onResponse`, and `onError` interceptors for flexible request and response handling.
 
+## AI coding agents
+
+fetchff is an **AI-agent-friendly HTTP client with no core runtime dependencies**.
+The npm package includes documentation for its exact installed version, so coding
+agents can read the API locally without a documentation service or network access.
+
+- [llms.txt](./llms.txt): concise documentation index, also available at `docs/llms.txt`.
+- [llms-full.txt](./docs/llms-full.txt): the README, complete TypeScript declarations,
+  integration skill, and examples in one generated text file. The root
+  `llms-full.txt` points here so the package carries one full copy.
+- [API reference](./docs/api-reference.json): machine-readable public exports and
+  expanded configuration properties, with documented defaults and deprecations.
+- [fetchff skill](./skills/fetchff/SKILL.md): integration guidance for agents using
+  fetchff in an application.
+- [AGENTS.md](./AGENTS.md): instructions for agents contributing to this repository.
+- [Request examples](./docs/examples/example-agent-recipes.ts) and
+  [React example](./docs/examples/example-react.ts): type-checked recipes exercised
+  by tests with mocked requests. All files in `docs/examples/` are tested.
+
+In an installed project, start at `node_modules/fetchff/llms.txt`. Package managers
+with another layout can resolve it with `require.resolve('fetchff/llms.txt')`.
+Point your agent at `skills/fetchff/SKILL.md` in that same package, or copy that
+folder into the skill directory supported by your agent. Shipping these files
+makes them available locally; automatic loading depends on the agent's setup.
+
+`docs/api-reference.json` records the package version and source hashes. It is a
+TypeScript API inventory, not a JSON Schema for JavaScript callbacks. Read its
+`modules` for exports and `configuration` for inherited option types. The complete
+declaration bundles also include supporting types. Match its `version` to the
+installed `package.json`; each release ships its own snapshot.
+
+Maintainers generate these files from the same README, declaration bundles, skill,
+and examples with `npm run docs:generate`. CI checks for drift with
+`npm run docs:check`, and `npm pack` regenerates them before packaging. The assets
+are package files and are never imported by the runtime bundles. The index follows
+the [llms.txt proposal](https://llmstxt.org/).
+
 ## ✔️ Install
 
 [![NPM](https://nodei.co/npm/fetchff.png)](https://npmjs.org/package/fetchff)
@@ -314,7 +351,7 @@ Programmatically update cached data without making a network request. Useful for
 - `key` (string): The cache key to update
 - `newData` (any): The new data to store in cache
 - `settings` (object, optional): Configuration options
-  - `revalidate` (boolean): Whether to trigger background revalidation after update
+  - `refetch` (boolean): Whether to trigger background revalidation after update
 
 ```typescript
 import { mutate } from 'fetchff';
@@ -324,7 +361,7 @@ await mutate('/api/users', newUserData);
 
 // Update with options
 await mutate('/api/users', updatedData, {
-  revalidate: true, // Trigger background revalidation
+  refetch: true, // Trigger background revalidation
 });
 ```
 
@@ -350,7 +387,7 @@ if (cachedResponse) {
 
 ##### `setCache(key, response, ttl, staleTime)`
 
-Directly set cache data for a specific key. Unlike `mutate()`, this doesn't trigger revalidation by default. This is a low level function to directly set cache data based on particular key. If unsure, use the `mutate()` with `revalidate: false` instead.
+Directly set cache data for a specific key. Unlike `mutate()`, this doesn't trigger revalidation by default. This is a low level function to directly set cache data based on particular key. If unsure, use the `mutate()` with `refetch: false` instead.
 
 **Parameters:**
 
@@ -2099,7 +2136,7 @@ Error responses are read the same way, and a body that can't be read as requeste
 
 ### `onResponse` Interceptor
 
-You can use the `onResponse` interceptor to customize how the response is handled before it reaches your application. This interceptor gives you access to the raw `Response` object, allowing you to transform the data or modify the response behavior based on your needs.
+You can use the `onResponse` interceptor to customize how the response is handled before it reaches your application. This interceptor gives you access to the parsed fetchff response object, allowing you to transform the data or modify the response behavior based on your needs.
 
 </details>
 
@@ -2585,33 +2622,36 @@ if (error) {
 
 The `fetchff` package provides comprehensive TypeScript typings to enhance development experience and ensure type safety. Below are details on the available, exportable types for both `createApiFetcher()` and `fetchf()`.
 
-### Typings for `fetchf<RequestType>()`
+### Typings for `fetchf<ResponseData>()`
 
-The `fetchf()` function includes types that help configure and manage network requests effectively:
+The first generic is the parsed response data, followed by the request body,
+query parameters, and URL path parameters:
 
 ```typescript
-interface AddBookRequest {
-  response: AddBookResponseData;
-  params: AddBookQueryParams;
-  urlPathParams: AddBookPathParams;
-  body: AddBookRequestBody;
-}
+import { fetchf } from 'fetchff';
 
-// You could also use: fetchf<Req<AddBookResponseData>> as a shorthand so not to create additional request interface
-const { data: book } = await fetchf<AddBookRequest>('/api/add-book', {
+interface Book { id: number; title: string }
+interface NewBook { title: string }
+
+const { data: book } = await fetchf<Book, NewBook>('/api/books', {
   method: 'POST',
+  body: { title: 'Dune' },
 });
-// Your book is of type AddBookResponseData
+// book is typed as Book.
 ```
 
-- **`Req<ResponseData, RequestBody, QueryParams, UrlPathParams>`**: Represents a shorter 4-generics version of request object type for endpoints, allowing you to compose the shape of the request payload, query parameters, and path parameters for each request using a couple inline generics e.g. `fetchf<ResponseData, RequestBody, QueryParams, UrlPathParams>()`. While there is no plan for deprecation, this is for compatibility with older versions only. Aim to use the new method with single generic presented above instead. We don't use overload here to keep it all fast and snappy.
-- **`RequestConfig`**: Main configuration options for the `fetchf()` function, including request settings, interceptors, and retry configurations.
-- **`RetryConfig`**: Configuration options for retry mechanisms, including the number of retries, delay between retries, and backoff strategies.
-- **`CacheConfig`**: Configuration options for caching, including cache time, custom cache keys, and cache invalidation rules.
-- **`PollingConfig`**: Configuration options for polling, including polling intervals and conditions to stop polling.
-- **`ErrorStrategy`**: Defines strategies for handling errors, such as rejection, soft fail, default response, and silent modes.
+- **`Req<ResponseData, RequestBody, QueryParams, UrlPathParams>`** describes the
+  object-shaped generic used by `Endpoint` and repository methods. Direct
+  `fetchf` calls use the response type itself as their first generic.
+- **`RequestConfig<ResponseData, QueryParams, PathParams, RequestBody>`** describes
+  request options; its generic order differs from `fetchf`.
+- **`RetryConfig`** describes retry configuration.
+- **`CacheOptions`** describes caching configuration. Polling options are part of
+  `RequestConfig`.
+- **`ErrorHandlingStrategy`** is the union of supported error strategies.
 
-For a complete list of types and their definitions, refer to the [request-handler.ts](https://github.com/MattCCC/fetchff/blob/master/src/types/request-handler.ts) file.
+See the [generated API reference](./docs/api-reference.json) and packaged
+`dist/index.d.ts` for all exported types and exact signatures.
 
 ### Typings for `createApiFetcher()`
 
@@ -2832,7 +2872,7 @@ The `useFetcher(url, config)` hook returns an object with the following properti
   Error object if the request failed, otherwise `null`.
 - `isLoading: boolean` (alias: `isFetching`)  
   It is true when currently fetching (fetch is in progress) excluding background revalidations. The background revalidations simply update data.
-- `isFirstLoad: boolean`  
+- `isFirstFetch: boolean`
   It is true when data is fetched for the first time, and there is no data available yet.
 - `isRefetching: boolean`  
   It is true when a subsequent fetch is in progress (not during initial load).
@@ -2850,7 +2890,7 @@ The `useFetcher(url, config)` hook returns an object with the following properti
   - The `forceRefresh` is `true` by default - it will bypass cache and force new request and cache refresh.
   - The `config` helps to modify the request on-fly (e.g. add `body` to POST requests etc.). This is very useful for high performance dynamic updates without triggering re-renders on frontend.
 - `mutate: (data: ResponseData, settings: MutationSettings) => Promise<FetchResponse<ResponseData, RequestBody, QueryParams, PathParams> | null>`  
-  Function to update cached data directly, by passing new data. The `settings` object contains currently `revalidate` (boolean) property. If set to `true`, a new request will be made after cache and component data are updated.
+  Function to update cached data directly, by passing new data. The `settings` object contains currently `refetch` (boolean) property. If set to `true`, a new request will be made after cache and component data are updated.
 
 ### Configuration Options
 
@@ -3872,7 +3912,7 @@ const updateUserProfile = async (userId: string, updates: any) => {
     });
 
     // Update cache with real response
-    await mutate(`/api/users/${userId}`, response.data, { revalidate: true });
+    await mutate(`/api/users/${userId}`, response.data, { refetch: true });
 
     return response;
   } catch (error) {

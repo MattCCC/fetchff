@@ -1,0 +1,5 @@
+# fetchff 4.3.0: complete reference
+
+Read [docs/llms-full.txt](docs/llms-full.txt) for the complete, flattened reference shipped with this version.
+
+This pointer keeps the full reference in one place to reduce npm package size.

@@ -28,8 +28,15 @@
     "./react": {
       "types": "./dist/react/index.d.ts",
       "import": "./dist/react/index.mjs",
-      "require": "./dist/react/index.cjs"
-    }
+      "require": "./dist/react/index.js"
+    },
+    "./package.json": "./package.json",
+    "./llms.txt": "./llms.txt",
+    "./llms-full.txt": "./llms-full.txt",
+    "./docs/llms.txt": "./docs/llms.txt",
+    "./docs/llms-full.txt": "./docs/llms-full.txt",
+    "./docs/api-reference.json": "./docs/api-reference.json",
+    "./skills/fetchff/SKILL.md": "./skills/fetchff/SKILL.md"
   },
   "keywords": [
     "fetch",
@@ -47,7 +54,10 @@
     "browser",
     "node",
     "nodejs",
-    "react-native"
+    "react-native",
+    "ai-agent-friendly",
+    "llms",
+    "agent-skills"
   ],
   "engines": {
     "node": ">=18"
@@ -58,11 +68,17 @@
     "build:cleanup": "rm -f dist/browser/index.d.mts dist/node/index.d.ts && mv dist/browser/index.d.ts dist/index.d.ts",
     "type-check": "tsc --noEmit",
     "test": "jest --forceExit --coverage --detectOpenHandles",
-    "lint": "eslint src/**/*.ts test/**/*.spec.ts docs/examples/*.ts",
+    "lint": "eslint src/**/*.ts test/**/*.spec.ts docs/examples/*.ts scripts/*.mjs",
     "release": "npm version patch && git push --tags",
-    "prepublishOnly": "npm run build",
+    "version": "npm run docs:generate && git add llms.txt llms-full.txt docs/llms.txt docs/llms-full.txt docs/api-reference.json",
+    "prepublishOnly": "npm run lint && npm run type-check && npm test -- --ci --maxWorkers=2 && npm run docs:check && npm run test:package",
     "size": "size-limit",
-    "analyze": "size-limit --why"
+    "analyze": "size-limit --why",
+    "docs:generate": "npm run build && node scripts/generate-agent-docs.mjs",
+    "docs:check": "npm run build && node scripts/generate-agent-docs.mjs --check",
+    "test:examples": "jest --runInBand --coverage=false --testPathPatterns=test/docs",
+    "test:package": "node scripts/check-package.mjs",
+    "prepack": "npm run docs:generate && npm run type-check && npm run test:examples"
   },
   "prettier": {
     "printWidth": 80,
@@ -93,30 +109,49 @@
     }
   ],
   "devDependencies": {
-    "@size-limit/preset-small-lib": "12.1.0",
-    "@testing-library/jest-dom": "6.9.1",
+    "@size-limit/preset-small-lib": "14.3.0",
+    "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@types/jest": "30.0.0",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "benchmark": "2.1.4",
     "eslint": "9.39.5",
-    "eslint-config-prettier": "10.1.8",
-    "eslint-plugin-prettier": "5.5.6",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-plugin-prettier": "5.5.7",
     "fetch-mock": "12.6.0",
-    "globals": "17.12.0",
+    "globals": "17.15.0",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
-    "prettier": "3.9.9",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "size-limit": "12.1.0",
-    "ts-jest": "29.4.14",
-    "tslib": "2.8.1",
+    "prettier": "3.10.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "size-limit": "14.3.0",
+    "ts-jest": "29.4.15",
+    "tslib": "2.9.1",
     "tsup": "8.5.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.70.1"
+    "typescript-eslint": "8.74.0"
   },
-  "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "4.63.5"
-  }
+  "description": "AI-agent-friendly HTTP client with no core runtime dependencies, typed API repositories, retries, caching, and React hooks.",
+  "files": [
+    "dist/index.d.ts",
+    "dist/browser/index.mjs",
+    "dist/browser/index.global.js",
+    "dist/node/index.js",
+    "dist/react/index.d.ts",
+    "dist/react/index.js",
+    "dist/react/index.mjs",
+    "README.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "FUNDING.md",
+    "AGENTS.md",
+    "llms.txt",
+    "llms-full.txt",
+    "docs/llms.txt",
+    "docs/llms-full.txt",
+    "docs/api-reference.json",
+    "docs/examples/*.ts",
+    "skills/fetchff/SKILL.md"
+  ]
 }

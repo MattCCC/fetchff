@@ -13,7 +13,7 @@ const api = createApiFetcher({
   },
 });
 
-async function main() {
+export async function main() {
   // GET request with custom headers and path param
   const { data: profile } = await api.getProfile({
     urlPathParams: { id: 123 },
@@ -21,4 +21,4 @@ async function main() {
   console.log('Profile:', profile);
 }
 
-main();
+// Invoke main() from your application.

@@ -33,7 +33,7 @@ const api = createApiFetcher<EndpointsList>({
   strategy: 'softFail',
 });
 
-async function main() {
+export async function main() {
   // Properly typed request with URL params
   const { data: book } = await api.fetchBook({
     params: { newBook: true },
@@ -48,4 +48,4 @@ async function main() {
   console.log('Books:', books);
 }
 
-main();
+// Invoke main() from your application.

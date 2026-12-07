@@ -12,7 +12,7 @@ const api = createApiFetcher({
   },
 });
 
-async function sendMessage() {
+export async function sendMessage() {
   try {
     await api.sendMessage({
       body: { message: 'Text' },
@@ -24,4 +24,4 @@ async function sendMessage() {
   }
 }
 
-sendMessage();
+// Invoke sendMessage() from your application.
